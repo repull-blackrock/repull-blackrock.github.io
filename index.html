@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repull: Bist du dabei?</title>
+<meta name="description" content="Wir bauen die Gilde neu auf. Dein Platz ist noch frei.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120d0b">
+<meta property="og:title" content="Repull: Bist du dabei?">
+<meta property="og:description" content="Wir bauen die Gilde neu auf. Dein Platz ist noch frei.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://repull-blackrock.github.io/">
+<meta property="og:image" content="https://repull-blackrock.github.io/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="579">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="wappen.webp">
+<link rel="preload" as="image" href="halle.jpg">
+<style>
+@font-face { font-family: Alegreya; src: url(alegreya.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root {
+  --nacht: #120d0b; --holz: #1e1511; --kante: #5b4130; --gold: #e3bb6c; --kerze: #ffd694;
+  --blut: #a91f24; --knochen: #f1e8d9; --rauch: #c2b29a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--nacht); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.5 Alegreya, Palatino, Georgia, serif; color: var(--knochen); }
+
+.halle { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; z-index: -1; }
+.raum { position: absolute; left: 50%; bottom: 0; width: max(100%, 235vh); aspect-ratio: 2350 / 1000; transform: translateX(-50%); background: url(halle.jpg) center / 100% 100%; }
+.schein { position: absolute; inset: 0; background: radial-gradient(34% 30% at 50% 74%, rgba(255, 176, 84, .30), transparent 70%); mix-blend-mode: screen; animation: flackern 5.5s ease-in-out infinite; }
+@keyframes flackern { 0%, 100% { opacity: .55 } 18% { opacity: .9 } 31% { opacity: .6 } 52% { opacity: 1 } 67% { opacity: .7 } 83% { opacity: .95 } }
+.schild { position: absolute; left: 50%; bottom: 37%; transform: translate(-50%, 12px); max-width: 80vw; padding: .1em .7em .2em; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); font-weight: 700; line-height: 1.25; color: var(--kerze); text-align: center; overflow-wrap: anywhere; text-shadow: 0 2px 6px #000, 0 0 2px #000; opacity: 0; transition: opacity 1.2s ease .5s, transform 1.2s ease .5s; }
+.sitzt .schild { opacity: 1; transform: translate(-50%, 0); }
+
+header { min-height: calc(100vh - 6rem); min-height: calc(100svh - 6rem); padding: clamp(1.25rem, 5vh, 3rem) 1.25rem 0; text-align: center; }
+header img { display: block; width: auto; height: clamp(84px, 17vh, 150px); margin: 0 auto .75rem; }
+h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.2rem); font-weight: 800; line-height: 1.04; color: var(--gold); text-wrap: balance; text-shadow: 0 2px 14px #000; }
+header p { max-width: 30rem; margin: .7rem auto 0; font-size: 1.2rem; text-wrap: balance; text-shadow: 0 1px 8px #000; }
+
+.knopf { display: inline-block; margin-top: 1.25rem; padding: .62em 1.5em .7em; border: 1px solid #d2494d; border-radius: 4px; background: var(--blut); color: #fff; font: 700 1.2rem/1.2 Alegreya, Palatino, Georgia, serif; text-decoration: none; cursor: pointer; transition: background .15s; }
+.knopf:hover { background: #c4282e; }
+.knopf:active { background: #8d181c; }
+.knopf[disabled] { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid var(--kerze); outline-offset: 3px; }
+h1:focus-visible { outline: none; }
+
+form { max-width: 44rem; margin: 0 auto; padding: 2rem clamp(1.15rem, 5vw, 3rem) 2.25rem; background: rgba(24, 16, 13, .93); border-top: 3px solid var(--gold); scroll-margin-top: 0; }
+.namen { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; }
+fieldset, .feld { border: 0; padding: 0; margin-bottom: 1.9rem; min-width: 0; }
+legend, .feld label { display: block; padding: 0; margin-bottom: .6rem; font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+.klein { display: block; font-size: 1.02rem; font-weight: 400; color: var(--rauch); }
+input[type=text], textarea { width: 100%; padding: .6rem .8rem .7rem; border: 1px solid var(--kante); border-radius: 4px; background: #0f0a08; color: var(--knochen); font: inherit; font-size: 1.15rem; }
+textarea { min-height: 6rem; resize: vertical; }
+input[type=text]:focus, textarea:focus { outline: 2px solid var(--kerze); outline-offset: 0; border-color: transparent; }
+
+.wahl { display: flex; flex-wrap: wrap; gap: .55rem; }
+.wahl label { position: relative; cursor: pointer; }
+.wahl input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.wahl span { display: block; padding: .5em .95em .58em; border: 1px solid var(--kante); border-radius: 4px; background: #0f0a08; color: var(--k, var(--knochen)); font-weight: 500; line-height: 1.25; transition: background .12s, border-color .12s; }
+.wahl label:hover span { border-color: var(--k, var(--gold)); }
+.wahl input:checked + span { background: var(--k, var(--gold)); border-color: var(--k, var(--gold)); color: #140d09; font-weight: 700; }
+.wahl input:focus-visible + span { outline: 3px solid var(--kerze); outline-offset: 2px; }
+
+.hinweis { display: none; margin-top: .5rem; color: #ff9d94; font-weight: 500; }
+.fehlt .hinweis { display: block; }
+.fehlt input[type=text] { border-color: #ff9d94; }
+#panne { display: none; margin-top: 1rem; color: #ff9d94; }
+a { color: var(--gold); }
+.fuss { margin-top: 1.4rem; font-size: 1rem; color: var(--rauch); }
+
+.sitzt form { display: none; }
+.sitzt header { min-height: 100vh; min-height: 100svh; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .schein { animation: none } .schild { transition: none } }
+</style>
+</head>
+<body>
+<div class="halle" aria-hidden="true"><div class="raum"><div class="schein"></div><div class="schild" id="schild"></div></div></div>
+
+<header>
+  <img src="wappen.webp" alt="Wappen von Repull" width="442" height="540">
+  <h1 id="titel" tabindex="-1">Dein Platz ist noch frei.</h1>
+  <p id="text">Wir bauen die Gilde neu auf, als Repull. Sag kurz, ob du dabei bist, das dauert 30 Sekunden.</p>
+  <a class="knopf" id="knopf" href="#zettel">Platz nehmen</a>
+</header>
+
+<form id="zettel" novalidate>
+  <div class="namen">
+    <div class="feld" data-pflicht><label for="dc">Wie heißt du in Discord?</label><input type="text" id="dc" name="entry.257875807" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="hinweis">Trag deinen Discord-Namen ein.</p></div>
+    <div class="feld" data-pflicht><label for="char">Wie heißt dein Charakter?</label><input type="text" id="char" name="entry.1573156300" maxlength="40" autocomplete="off" spellcheck="false"><p class="hinweis">Trag deinen Charnamen ein.</p></div>
+  </div>
+  <fieldset data-pflicht data-name="entry.1410143235" data-wahl="Ja, fest|Ja, als Ersatz|Weiß ich noch nicht|Nein"><legend>Bist du dabei?</legend></fieldset>
+  <fieldset data-pflicht data-name="entry.1731942187" data-wahl="Dämonenjäger|Druide|Hexenmeister|Jäger|Krieger|Magier|Mönch|Paladin|Priester|Rufer|Schamane|Schurke|Todesritter|Weiß ich noch nicht" data-farben="#c56ce0|#ff8a24|#9b9cf2|#aad372|#c69b6d|#3fc7eb|#00e698|#f48cba|#ffffff|#45b99b|#4d9bff|#fff468|#ef5468"><legend>Welche Klasse spielst du?</legend></fieldset>
+  <fieldset data-pflicht data-mehr data-name="entry.152596746" data-wahl="Tank|Heiler|Nahkampf|Fernkampf"><legend>Welche Rollen kannst du spielen?<span class="klein">Mehrere gehen auch.</span></legend></fieldset>
+  <fieldset data-pflicht data-name="entry.1192179484" data-wahl="Ja|Meistens|Nein"><legend>Mittwoch 19:30 bis 22:00 Uhr ist fester Raidtag. Passt das?</legend></fieldset>
+  <fieldset data-pflicht data-name="entry.27896242" data-wahl="Montag|Donnerstag|Beides geht"><legend>Welcher zweite Raidtag passt dir besser?</legend></fieldset>
+  <div class="feld"><label for="frei">Willst du noch was loswerden?<span class="klein">Muss nicht sein.</span></label><textarea id="frei" name="entry.1993377483" maxlength="1500"></textarea></div>
+  <button class="knopf" id="senden" style="margin-top:0">Absenden</button>
+  <p id="panne" role="alert">Das ging gerade nicht raus. Prüf dein Internet und drück nochmal auf Absenden, oder nimm das <a href="https://forms.gle/4MbLLZbe4X7Xrwu47">Google-Formular</a>.</p>
+  <p class="fuss">Deine Antwort geht über ein Google-Formular an Arcadios. Fragen? Komm in unser <a href="https://discord.gg/PSpcgSY696">Discord</a>.</p>
+</form>
+
+<script>
+const ZIEL = "https://docs.google.com/forms/d/e/1FAIpQLSdUfiw12ub8huhEinJWFD4kv9VmQwjk6TKTb68Yl6fIH1zxBQ/formResponse";
+const $ = id => document.getElementById(id), form = $("zettel");
+
+document.querySelectorAll("fieldset").forEach(f => {
+  const farben = (f.dataset.farben || "").split("|"), box = document.createElement("div"); box.className = "wahl";
+  f.dataset.wahl.split("|").forEach((w, i) => {
+    const l = document.createElement("label"), e = document.createElement("input"), s = document.createElement("span");
+    e.type = "mehr" in f.dataset ? "checkbox" : "radio"; e.name = f.dataset.name; e.value = w; s.textContent = w;
+    if (farben[i]) s.style.setProperty("--k", farben[i]);
+    l.append(e, s); box.append(l);
+  });
+  const h = document.createElement("p"); h.className = "hinweis"; h.textContent = "mehr" in f.dataset ? "Wähl mindestens eine Rolle." : "Wähl eine Antwort.";
+  f.append(box, h);
+});
+
+const leer = f => { const t = f.querySelector("input[type=text]"); return t ? !t.value.trim() : !f.querySelector("input:checked"); };
+form.addEventListener("input", e => { const f = e.target.closest("[data-pflicht]"); if (f && !leer(f)) f.classList.remove("fehlt"); });
+
+const DANKE = {
+  "Ja, fest": "Dein Platz steht.", "Ja, als Ersatz": "Dein Stuhl steht bereit.",
+  "Weiß ich noch nicht": "Kein Stress, der Platz bleibt frei.", "Nein": "Schade. Der Stuhl bleibt trotzdem stehen."
+};
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const felder = [...form.querySelectorAll("[data-pflicht]")]; felder.forEach(f => f.classList.toggle("fehlt", leer(f)));
+  const erstes = felder.find(leer);
+  if (erstes) { erstes.scrollIntoView({ block: "center" }); erstes.querySelector("input").focus({ preventScroll: true }); return; }
+  const knopf = $("senden"); knopf.disabled = true; knopf.textContent = "Wird abgeschickt"; $("panne").style.display = "none";
+  const daten = new URLSearchParams(); new FormData(form).forEach((w, n) => { if (w.trim()) daten.append(n, w.trim()); });
+  try { await fetch(ZIEL, { method: "POST", mode: "no-cors", body: daten }); }
+  catch { knopf.disabled = false; knopf.textContent = "Absenden"; $("panne").style.display = "block"; return; }
+  $("schild").textContent = $("char").value.trim();
+  $("titel").textContent = DANKE[daten.get("entry.1410143235")];
+  $("text").textContent = "Danke, deine Antwort ist abgeschickt. Alles Weitere kommt in Discord.";
+  $("knopf").textContent = "Zum Discord"; $("knopf").href = "https://discord.gg/PSpcgSY696";
+  document.body.classList.add("sitzt"); window.scrollTo({ top: 0, behavior: "instant" }); $("titel").focus({ preventScroll: true });
+});
+</script>
+</body>
+</html>
