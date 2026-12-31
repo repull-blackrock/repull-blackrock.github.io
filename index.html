@@ -284,6 +284,25 @@ form h2 { margin-bottom: 1.5rem; }
 }
 @media (max-width: 61.99rem) { .akte .karte { margin-top: 1.1rem; } }
 
+#dungeons { padding: clamp(3.5rem, 9vh, 6rem) 0; background: #0d0f14; }
+#dungeons h2 + .text { margin-top: .6rem; }
+.dungeons { display: grid; gap: .6rem; margin-top: 2rem; align-items: start; }
+.dungeons details { border: 1px solid var(--kante); border-radius: 4px; background: var(--holz); }
+.dungeons details[open] { border-color: var(--gold); }
+.dungeons summary { min-height: 3rem; padding: .6rem 1rem .7rem; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.dungeons summary:hover { color: var(--kerze); }
+.dungeons summary span { float: right; font-weight: 500; color: var(--rauch); }
+.dungeons .innen { padding: 0 1rem 1.1rem; }
+.dungeons h3 { margin: 1rem 0 .3rem; font-size: 1.15rem; color: var(--kerze); }
+.dungeons ul { padding-left: 1.15rem; font-size: 1.1rem; line-height: 1.42; }
+.dungeons li { margin-bottom: .3rem; }
+.dungeons li::marker { color: var(--gold); }
+.dungeons button { min-height: 2.75rem; padding: .35rem .85rem .45rem; border: 1px solid #5aa9e6; border-radius: 4px; background: #17324b; color: #e6f3ff; font: 700 1.08rem/1.25 Alegreya, Palatino, Georgia, serif; cursor: pointer; }
+#rangliste { max-width: 44rem; margin-top: 3rem; }
+#rangliste table { width: 100%; margin: .8rem 0; border-collapse: collapse; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+#rangliste th, #rangliste td { padding: .5rem .6rem; border-bottom: 1px solid var(--kante); text-align: right; }
+#rangliste tr > :first-child { text-align: left; }
+@media (min-width: 56rem) { .dungeons { grid-template-columns: 1fr 1fr; } }
 #addon { padding: clamp(3.5rem, 9vh, 6rem) 0; background: radial-gradient(38rem 26rem at 78% 52%, rgba(90, 170, 255, .2), transparent), #0d0f14; }
 #addon .mitte { display: grid; gap: 3rem; align-items: center; }
 #addon .text { margin-top: .8rem; }
@@ -338,6 +357,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
   <a href="#raidtage">Raidtage</a>
   <a href="#regeln">Regeln</a>
   <a href="#bosse">Bosse</a>
+  <a class="weg" href="#dungeons">Keys</a>
   <a class="weg" href="#videos">Videos</a>
   <a class="knopf nurfrei" href="#zettel">Platz nehmen</a>
 </nav>
@@ -541,6 +561,28 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
   </div>
 </section>
 
+<section id="dungeons">
+  <div class="mitte">
+    <h2>Kurz vor dem Key</h2>
+    <p class="text">Acht Dungeons, pro Boss nur das, woran Gruppen wirklich sterben. Swetlana liest es dir auch vor.</p>
+    <div class="dungeons">
+      <details name="dungeon"><summary>Altar der Fänge<span>30:00</span></summary><div class="innen"><button type="button" data-ton="t2993">Vorlesen</button><h3>Rav&#x27;i</h3><ul><li>Locker verteilt stehen, die Giftklumpen treffen auch die Nachbarn.</li><li>Läuft sie zum Aas, sofort das Schild wegbrennen.</li></ul><h3>Das windende Knäuel</h3><ul><li>Fixierte Schlangen von der Gruppe wegziehen und einzeln töten.</li><li>Beim Rasseln steigt der Schaden immer weiter: CDs ziehen und das Knäuel schnell auflösen.</li><li>Kicken: Giftiger Schwund.</li></ul><h3>Zul&#x27;jan</h3><ul><li>Mit vielen Stapeln in die geworfene Axt stellen, das löscht sie. Die Pfütze danach an den Rand.</li><li>Vier Strahlen kommen auf ihn zu: Jeder nimmt einen ab.</li><li>Eier auf dir: weg von den anderen.</li></ul></div></details>
+      <details name="dungeon"><summary>Nalorakks Bau<span>32:00</span></summary><div class="innen"><button type="button" data-ton="t2825">Vorlesen</button><h3>Der Hortraffer</h3><ul><li>Aus dem Kegel vor ihm raus und nicht in verfaultem Essen stehen.</li><li>Beim Gebrüll bekommt die ganze Gruppe Schaden, da hilft ein Def-CD.</li></ul><h3>Winterwache</h3><ul><li>Eis auf dir: raus aus der Gruppe, danach dispellen.</li><li>Beim großen Sturm ins Auge, draußen tut es weh.</li><li>Kicken: Schleier des Winters.</li></ul><h3>Nalorakk</h3><ul><li>Echo auf dir: neben die alten Echos stellen, damit Platz bleibt.</li><li>Beim Ansturm stehen alle hinter Zul&#x27;jarras Schild. Den Einschlag danach nehmt ihr zusammen.</li></ul></div></details>
+      <details name="dungeon"><summary>Königsruh<span>33:00</span></summary><div class="innen"><button type="button" data-ton="t1762">Vorlesen</button><h3>Die Goldschlange</h3><ul><li>Goldpfützen eng nebeneinander ablegen.</li><li>Aus jeder Pfütze kommt ein Add. Die dürfen nicht zum Boss.</li></ul><h3>Mchimba der Balsamierer</h3><ul><li>Einer wird begraben: Sucht den Sarg, der wackelt, und holt ihn raus.</li><li>Entzogene Flüssigkeit auf dir: raus aus den Kreisen und Def-CD.</li><li>Kicken: Elende Absonderung.</li></ul><h3>Der Rat der Stämme</h3><ul><li>Ansturm auf dir: zur Gruppe, den Schaden teilt ihr euch.</li><li>Totems schnell umhauen.</li><li>Blutung von der Axt: Def-CD.</li><li>Kicken: Giftnova.</li></ul><h3>König Dazar</h3><ul><li>Vom Sprung markiert? Einen Schritt aus der Linie.</li><li>Rezans Brüllen müsst ihr kicken, sonst rennt ihr vor Angst weg.</li><li>Kicken: Tödliches Brüllen.</li></ul></div></details>
+      <details name="dungeon"><summary>Mördergasse<span>34:00</span></summary><div class="innen"><button type="button" data-ton="t2813">Vorlesen</button><h3>Kystia Manaherz</h3><ul><li>Aus dem Kegel vom Drachen Knurps raus.</li><li>Die Spiegelbilder kicken.</li><li>Kicken: Teufelssturm.</li></ul><h3>Zaen Klingentrauer</h3><ul><li>Bombe auf dir: zur verbotenen Fracht, damit sie kaputtgeht.</li><li>Zielt er auf alle, steht jeder hinter einer eigenen Kiste.</li></ul><h3>Xathuux der Vernichter</h3><ul><li>Axt auf dir: neben den Boss stellen, dann alle Schaden auf die Axt.</li><li>Beim Aufschlag verteilen, danach nicht im Feuer stehen.</li></ul><h3>Lithiel Glutzorn</h3><ul><li>Die Adds müssen vor der Feuerwelle tot sein.</li><li>Warten, bis die Welle kommt, dann durchs Tor auf die sichere Seite.</li><li>Den Fluch dispellen oder zusammenstehen.</li><li>Kicken: Chaosblitz.</li></ul></div></details>
+      <details name="dungeon"><summary>Rubinlebensbecken<span>28:00</span></summary><div class="innen"><button type="button" data-ton="t2521">Vorlesen</button><h3>Melidrussa die Unterkühlte</h3><ul><li>Sturm auf dir: weg von der Gruppe.</li><li>Das Schild wegbrennen und die Welpen zusammen töten.</li><li>Kicken: Eiskalter Splitter.</li></ul><h3>Kokia Feuerhuf</h3><ul><li>Feuersturm auf dir: ins Freie. Das Add sofort fokussieren und seine Salve kicken.</li><li>Dem rollenden Brocken aus dem Weg gehen.</li><li>Kicken: Lodernde Salve.</li></ul><h3>Kyrakka und Erkhart Sturmader</h3><ul><li>Feuer auf dir: raus aus der Gruppe.</li><li>Der Wind schiebt auch die Pfützen, also mit dem Wind denken.</li><li>Den Schlag auf dem Tank dispellen.</li></ul></div></details>
+      <details name="dungeon"><summary>Tempel von Sethraliss<span>32:00</span></summary><div class="innen"><button type="button" data-ton="t1877">Vorlesen</button><h3>Adderis und Aspix</h3><ul><li>Wind auf dir: raus, die Wirbel bleiben liegen.</li><li>Beim Windstoß an die Wand stellen. Danach alle in den Nahkampf und den Blitzschlag teilen.</li></ul><h3>Merektha</h3><ul><li>Kreis auf dir: an den Rand.</li><li>Schlangen auf dir: in den Nahkampf, dann alle mit Betäubung und Flächenschaden drauf.</li></ul><h3>Galvazzt</h3><ul><li>Stellt euch zwischen die Türme und den Boss, sonst lädt er sich auf. Der Tank bleibt am Boss.</li></ul><h3>Avatar von Sethraliss</h3><ul><li>Fluch auf dir: an den Rand.</li><li>Drei verdorbene Kugeln abfangen.</li><li>Der Heiler zieht die Quäler im Kreis, die anderen töten erst die Zauberer.</li><li>Kicken: Flammenschock.</li></ul></div></details>
+      <details name="dungeon"><summary>Das blendende Tal<span>30:00</span></summary><div class="innen"><button type="button" data-ton="t2859">Vorlesen</button><h3>Dreifaltigkeit der Lichtblume</h3><ul><li>Sprung auf dich: weg von den anderen.</li><li>Strahl auf die Samen: Der Tank und zwei andere stellen sich rein.</li><li>Kicken: Heiligblitz.</li></ul><h3>Ikuzz der Lichtjäger</h3><ul><li>Gruppe nah am Boss, dann gehen die Wurzeln nebenbei mit kaputt.</li><li>Jagt er dich, lauf über die Wurzeln.</li></ul><h3>Lichthüter Ruia</h3><ul><li>Lichtfeuer auf dir: Die drei Markierten stehen zusammen, danach den Wirbeln ausweichen.</li><li>Den Wütenden Wächter auf den Tank kicken.</li><li>Kicken: Wütender Wächter.</li></ul><h3>Ziekket</h3><ul><li>Peitscher in den Strahl ziehen, dann stehen sie nicht wieder auf.</li><li>Die Lichtkugeln abfangen, bevor sie beim Boss sind.</li></ul></div></details>
+      <details name="dungeon"><summary>Arena der Leerennarbe<span>30:00</span></summary><div class="innen"><button type="button" data-ton="t2923">Vorlesen</button><h3>Taz&#x27;Rah</h3><ul><li>Vor dem Ansturm der Schatten am Rand verteilen.</li><li>Nicht in den Rissen stehen.</li></ul><h3>Atroxus</h3><ul><li>Der Tank läuft vor dem giftigen Kriecher weg, die anderen töten ihn.</li><li>Aus dem Atem vor ihm raus.</li></ul><h3>Charonus</h3><ul><li>Vor den Kometen verteilen.</li><li>Kugel jagt dich: Zieh sie an einer Singularität vorbei, dann verschwindet sie.</li><li>Der Tank dreht die dunkle Welle von der Gruppe weg.</li></ul></div></details>
+    </div>
+    <div id="rangliste" hidden>
+      <h3>Keys diese Woche</h3>
+      <table><thead><tr><th scope="col">Char</th><th scope="col">Keys</th><th scope="col">Höchster</th><th scope="col">Loot-Bonus</th></tr></thead><tbody></tbody></table>
+      <p class="klein">Gezählt wird ab +5. Für den Bonus nimmt Swetlana den Schnitt der letzten vier Wochen, hier steht, was diese Woche allein bringt. Hier steht nur, wer das im Discord mit <strong>/rangliste</strong> selbst eingeschaltet hat.</p>
+    </div>
+  </div>
+</section>
+
 <section id="addon">
   <div class="mitte">
     <div>
@@ -552,7 +594,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
         <li>WoW neu starten und im Chat <b>/repull</b> eingeben.</li>
       </ol>
       <a class="knopf" href="Repull-Addon.zip" download>Addon herunterladen</a>
-      <span class="klein">Version 1.2.1, 11,3 MB. Ganz frisch und noch nicht im Raid getestet. Hakt was, sag im Discord Bescheid.</span>
+      <span class="klein">Version 1.5.0, 13,2 MB. Ganz frisch und noch nicht im Raid getestet. Hakt was, sag im Discord Bescheid.</span>
     </div>
     <div class="ki">
       <button class="stimme" id="stimme" aria-describedby="spruch"><span class="welle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Hör rein</button>
@@ -779,6 +821,24 @@ const redet = an => $("stimme").classList.toggle("redet", an);
 ["ended", "pause", "error"].forEach(e => ton.addEventListener(e, () => redet(false)));
 ton.addEventListener("playing", () => redet(true));
 $("stimme").addEventListener("click", () => { schweig(); const [datei, text] = SPRUECHE[spruchNr++ % SPRUECHE.length]; ton.src = `stimme/${datei}.m4a`; $("spruch").textContent = `„${text}“`; ton.play().catch(() => redet(false)); });
+
+/* Dungeon-Taktik vorlesen */
+const vor = new Audio(); let liest = null;
+const vorleseStopp = () => { if (liest) liest.textContent = "Vorlesen"; liest = null; vor.pause(); };
+["ended", "error"].forEach(e => vor.addEventListener(e, vorleseStopp));
+document.querySelector(".dungeons").addEventListener("click", e => {
+  const k = e.target.closest("button"); if (!k) return;
+  const war = liest === k; vorleseStopp(); if (war) return;
+  schweig(); ton.pause(); liest = k; k.textContent = "Stopp"; vor.src = `raid/ton/${k.dataset.ton}.m4a`; vor.play().catch(vorleseStopp);
+});
+["bosse", "addon"].forEach(id => $(id).addEventListener("click", e => { if (e.target.closest("button")) vorleseStopp(); }));
+
+/* Rangliste: nur wer selbst zugestimmt hat. Ist keiner drin oder der Bot nicht da, bleibt sie weg */
+fetch("https://ykomjzuzrbeyyibuqefn.supabase.co/functions/v1/repull/rangliste").then(r => r.json()).then(({ liste }) => {
+  if (!liste?.length) return;
+  for (const x of liste.slice(0, 20)) { const z = document.createElement("tr"); [x.name, x.keys, `+${x.hoechster}`, `×${x.bonus.toFixed(1).replace(".", ",")}`].forEach((t, i) => { const c = document.createElement(i ? "td" : "th"); if (!i) c.scope = "row"; c.textContent = t; z.append(c); }); $("rangliste").querySelector("tbody").append(z); }
+  $("rangliste").hidden = false;
+}).catch(() => {});
 
 /* Ganz unten heben alle einmal die Waffen */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); $("ende").play().catch(() => {}); } }, { threshold: .45 }).observe($("ende"));
