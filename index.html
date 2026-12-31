@@ -168,6 +168,24 @@ h3 { font-size: 1.45rem; font-weight: 700; line-height: 1.25; color: var(--kerze
 .keys output strong { display: block; font-size: clamp(5rem, 3.6rem + 5vw, 7.5rem); font-weight: 800; line-height: 1.05; color: #f3fbff; text-shadow: 0 0 34px rgba(120, 200, 255, .95), 0 0 90px rgba(90, 170, 255, .7); font-variant-numeric: lining-nums; }
 .keys output span { display: block; margin: .2rem 0 .5rem; font-size: 1.25rem; font-weight: 500; text-shadow: 0 1px 10px #000, 0 0 3px #000; }
 
+#vergleich { padding: clamp(3.5rem, 9vh, 6rem) 0; background: var(--holz); }
+#vergleich .text { margin-top: .9rem; }
+.zwei { display: grid; gap: 3rem 4rem; margin-top: 2.6rem; }
+.zwei p { margin-top: 1.2rem; font-size: 1.15rem; text-wrap: pretty; }
+.balken { width: 100%; border-collapse: collapse; }
+.balken caption { padding-bottom: .9rem; text-align: left; font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+.balken caption span { display: block; margin-top: .2rem; font-size: 1.05rem; font-weight: 400; color: var(--rauch); }
+.balken th { width: 46%; padding: .32rem 1rem .32rem 0; text-align: left; font-size: 1.1rem; font-weight: 500; line-height: 1.2; }
+.balken td { padding: 0; }
+.balken td div { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; font-variant-numeric: lining-nums tabular-nums; }
+.balken i { flex: none; width: calc(var(--w) * (100% - 2.8rem)); height: .85rem; border-radius: 0 4px 4px 0; background: #8f7042; }
+.balken .wir i { background: var(--kerze); }
+.quellen { max-width: 48rem; margin-top: 2.6rem; }
+.quellen summary { padding: .4rem 0; font-size: 1.15rem; font-weight: 700; color: var(--kerze); cursor: pointer; }
+.quellen p { margin-top: .8rem; font-size: 1.08rem; color: var(--rauch); }
+.quellen a { color: var(--knochen); }
+@media (min-width: 56rem) { .zwei { grid-template-columns: 1fr 1fr; } }
+
 .kader { margin: 1.5rem 0 0; }
 .kader dt { font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: var(--kerze); }
 .kader dd { margin: .1rem 0 1.05rem; font-size: 1.15rem; line-height: 1.42; }
@@ -353,18 +371,64 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
     <h2>So läuft der Loot</h2>
     <p class="text">Masterloot: Alles landet beim Raidlead, und der gibt es weiter. Wer dran ist, rechnet die KI aus deinem Sim, deiner Anwesenheit und deinen Keys.</p>
     <ul class="drei">
-      <li><h3>DD, Heiler oder Tank?</h3>Wollen mehrere dasselbe Teil, sind erst die DDs dran, dann die Heiler, dann die Tanks.</li>
-      <li><h3>Leer ausgegangen?</h3>Warst du als Heiler oder Tank zwei Wochen dabei und hast nichts bekommen, zählst du beim nächsten Teil wie ein DD.</li>
+      <li><h3>DD, Heiler oder Tank?</h3>Erst sind die DDs dran, dann die Heiler, dann die Tanks. Gehst du als Heiler oder Tank zwei Wochen leer aus, zählst du beim nächsten Teil wie ein DD.</li>
+      <li><h3>Nur ein kleines Upgrade?</h3>Bringt dir das Teil weniger als 0,5 %, gehen die vor, denen es richtig was bringt. Auch wenn du DD bist.</li>
       <li><h3>Gerade was bekommen?</h3>Dann sind kurz die anderen dran. Es zählen die Teile aus den letzten zwei Wochen.</li>
       <li><h3>Set oder Zweitspec?</h3>Beim Set geht vor, wer den 2er oder 4er voll macht, egal welche Rolle. Für den Zweitspec gibt es, was sonst keiner braucht.</li>
-      <li><h3>Die Liste sieht jeder</h3>Mit allen Gründen, ab Patch 12.2 hier auf der Seite.</li>
-      <li><h3>Nicht einverstanden?</h3>Meckern bitte erst nach dem Raid.</li>
+      <li><h3>Neu dabei?</h3>Zum Start fangen alle bei null an. Kommst du später dazu, bekommst du zwei Wochen lang, was sonst keiner richtig braucht. Danach zählst du ganz normal.</li>
+      <li><h3>Die Liste sieht jeder</h3>Mit allen Gründen, ab Patch 12.2 hier auf der Seite. Meckern bitte erst nach dem Raid.</li>
     </ul>
     <div class="keys">
       <label for="keys">Wie viele Keys läufst du pro Woche?</label>
       <input type="range" id="keys" min="0" max="12" value="5">
       <output for="keys" id="bonus"></output>
     </div>
+  </div>
+</section>
+
+<section id="vergleich">
+  <div class="mitte">
+    <h2>Warum genau diese Regeln?</h2>
+    <p class="text">Die KI hat die Loot-Regeln von 21 Gilden gelesen und die üblichen Systeme gegeneinander durchgerechnet. 13 Gilden haben einen Loot Council, sechs würfeln, zwei führen eine Punkteliste.</p>
+    <div class="zwei">
+      <div>
+        <table class="balken">
+          <caption>Darauf achten die anderen<span>Zahl der Gilden, hell ist auch bei uns so</span></caption>
+          <tbody>
+            <tr class="wir"><th scope="row">Zweitspec zuletzt</th><td><div><i style="--w:0.667"></i>14</div></td></tr>
+            <tr class="wir"><th scope="row">Wie viel das Teil bringt</th><td><div><i style="--w:0.571"></i>12</div></td></tr>
+            <tr class="wir"><th scope="row">Anwesenheit</th><td><div><i style="--w:0.571"></i>12</div></td></tr>
+            <tr class="wir"><th scope="row">Was du zuletzt bekommen hast</th><td><div><i style="--w:0.476"></i>10</div></td></tr>
+            <tr class="wir"><th scope="row">Neue noch nicht zuerst</th><td><div><i style="--w:0.476"></i>10</div></td></tr>
+            <tr><th scope="row">Leistung im Raid</th><td><div><i style="--w:0.381"></i>8</div></td></tr>
+            <tr class="wir"><th scope="row">Kleine Upgrades später</th><td><div><i style="--w:0.333"></i>7</div></td></tr>
+            <tr class="wir"><th scope="row">Einsatz, zum Beispiel Keys</th><td><div><i style="--w:0.286"></i>6</div></td></tr>
+            <tr class="wir"><th scope="row">Set voll machen geht vor</th><td><div><i style="--w:0.190"></i>4</div></td></tr>
+          </tbody>
+        </table>
+        <p>Nur deine Leistung zählt beim Loot nicht extra. Die entscheidet bei uns, wer im Mythic-Progress steht.</p>
+      </div>
+      <div>
+        <table class="balken">
+          <caption>So viel bringt der Loot den DDs nach vier Wochen<span>Simulation, Würfeln ist 100</span></caption>
+          <tbody>
+            <tr><th scope="row">Nur nach Sim</th><td><div><i style="--w:1.000"></i>129</div></td></tr>
+            <tr class="wir"><th scope="row">Repull</th><td><div><i style="--w:0.977"></i>126</div></td></tr>
+            <tr><th scope="row">DKP</th><td><div><i style="--w:0.798"></i>103</div></td></tr>
+            <tr><th scope="row">Suicide Kings</th><td><div><i style="--w:0.798"></i>103</div></td></tr>
+            <tr><th scope="row">EPGP</th><td><div><i style="--w:0.791"></i>102</div></td></tr>
+            <tr><th scope="row">Würfeln</th><td><div><i style="--w:0.775"></i>100</div></td></tr>
+          </tbody>
+        </table>
+        <p>Nur nach Sim wäre einen Hauch schneller. Dafür nimmt da einer, der nur zwei Wochen vorbeikommt, pro Abend doppelt so viel mit wie die anderen. Bei uns ist es die Hälfte, und wer bleibt, hat zum Schluss alles aufgeholt.</p>
+      </div>
+    </div>
+    <details class="quellen">
+      <summary>Woher die Zahlen kommen</summary>
+      <p>Gelesen am 31. Dezember 2026, jedes Regelwerk im Original: <a href="https://indecisive.gg/wp-content/uploads/2024/07/Loot-Council-Policy.pdf" target="_blank" rel="noopener">Indecisive</a>, <a href="https://docs.google.com/document/d/13NoTVbjAqGGeCY2pJonEfugRelOddZeeN4D96ogFsF4" target="_blank" rel="noopener">Nobility</a>, <a href="https://gordian-knot.eu/rules/" target="_blank" rel="noopener">Gordian Knot</a>, <a href="https://www.ministryofdefense.net/raiding/raiding-rules-and-regulations/" target="_blank" rel="noopener">Ministry of Defense</a>, <a href="https://apply.decidedlyuncouth.com/" target="_blank" rel="noopener">Decidedly Uncouth</a>, <a href="https://cadencewow.wordpress.com/about/raid-structure/" target="_blank" rel="noopener">Cadence</a>, <a href="https://eclipsedguild.com/" target="_blank" rel="noopener">Eclipsed (Team Aurora)</a>, <a href="https://wiki.tmdmguild.com/books/guild-raid-information/page/raid-information/export/html" target="_blank" rel="noopener">TMDM</a>, <a href="https://tigerrebels.de/index.php/lootregeln" target="_blank" rel="noopener">Tiger Rebels</a>, <a href="https://wowgilden.net/chu/page_18324.html" target="_blank" rel="noopener">CHÛ</a>, <a href="https://wowgilden.net/imbalanced" target="_blank" rel="noopener">Imbalanced</a>, <a href="https://wowgilden.net/physical/forum-post_335139.html" target="_blank" rel="noopener">Physical</a>, <a href="https://wowgilden.net/blackhand-stormcrows/forum-post_1017326.html" target="_blank" rel="noopener">Stormcrows</a>, <a href="https://wowgilden.net/PlanQuadrat" target="_blank" rel="noopener">PlanQuadrat</a>, <a href="https://xn--die-abyssischen-wchter-h5b.de/lootsystem-regeln.html" target="_blank" rel="noopener">Die Abyssischen Wächter</a>, <a href="https://wowgilden.net/mitternachtsfeuer" target="_blank" rel="noopener">Mitternachtsfeuer</a>, <a href="https://wowgilden.net/blutschwur/forum-post_1142084.html" target="_blank" rel="noopener">Blutschwur der Horde</a>, <a href="https://wowgilden.net/societas-draconis/page_4303.html" target="_blank" rel="noopener">Societas Draconis</a>, <a href="https://ktlos.com/charter" target="_blank" rel="noopener">KTLOS</a>, <a href="https://tilted-gryphons.github.io/pages/loot" target="_blank" rel="noopener">Tilted Gryphons</a>, <a href="https://wowgilden.net/shattered/forum-post_1369422.html" target="_blank" rel="noopener">Shattered</a>. Acht davon sind von 2024 oder neuer, der Rest ist älter. Eine Umfrage über alle Gilden gibt es nicht, das hier ist eine Stichprobe.</p>
+      <p>Die Simulation spielt 1.000 Saisons mit je zwölf Wochen durch. Alle Systeme bekommen dieselben Leute und dieselben Drops. Wie viel droppt und wie viel ein Teil bringt, ist geschätzt. Der Abstand zum Würfeln blieb auch, als wir die Schätzungen geändert haben.</p>
+      <p>Dass erst die DDs dran sind, empfiehlt auch der <a href="https://wowutils.com/loot/should-healers-tanks-get-loot" target="_blank" rel="noopener">Ratgeber von WoWUtils</a>.</p>
+    </details>
   </div>
 </section>
 
@@ -430,7 +494,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
         <li>WoW neu starten und im Chat <b>/repull</b> eingeben.</li>
       </ol>
       <a class="knopf" href="Repull-Addon.zip" download>Addon herunterladen</a>
-      <span class="klein">Version 1.0.1, 2,6 MB. Ganz frisch und noch nicht im Raid getestet. Hakt was, sag im Discord Bescheid.</span>
+      <span class="klein">Version 1.0.2, 2,6 MB. Ganz frisch und noch nicht im Raid getestet. Hakt was, sag im Discord Bescheid.</span>
     </div>
     <div class="ki">
       <button class="stimme" id="stimme" aria-describedby="spruch"><span class="welle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Hör rein</button>
