@@ -156,7 +156,7 @@ h3 { font-size: 1.45rem; font-weight: 700; line-height: 1.25; color: var(--kerze
 .keys input::-moz-range-thumb { width: 1.9rem; height: 1.9rem; border: 0; border-radius: 50%; background: #eaf7ff; box-shadow: 0 0 22px 4px rgba(120, 200, 255, .75); }
 .keys output { display: block; min-height: 10.5rem; }
 .keys output strong { display: block; font-size: clamp(5rem, 3.6rem + 5vw, 7.5rem); font-weight: 800; line-height: 1.05; color: #f3fbff; text-shadow: 0 0 34px rgba(120, 200, 255, .95), 0 0 90px rgba(90, 170, 255, .7); font-variant-numeric: lining-nums; }
-.keys output span { font-size: 1.25rem; font-weight: 500; text-shadow: 0 1px 10px #000, 0 0 3px #000; }
+.keys output span { display: block; margin: .2rem 0 .5rem; font-size: 1.25rem; font-weight: 500; text-shadow: 0 1px 10px #000, 0 0 3px #000; }
 
 .kader { margin: 1.5rem 0 0; }
 .kader dt { font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: var(--kerze); }
@@ -446,9 +446,9 @@ function eigeneAntwort(d) {
 /* M+ Bonus im Buch */
 function zeigeBonus() {
   const n = +$("keys").value, stufe = n >= 8 ? 2 : n >= 4 ? 1 : 0;
-  $("bonus").innerHTML = `<strong>× 1,${stufe}</strong><span>${["Nur Raid ist auch okay.", "4 bis 7 Keys, oder so abgesprochen.", "8 Keys oder mehr, voller Bonus."][stufe]}</span>`;
+  $("bonus").innerHTML = `<span>${["Nur Raid ist auch okay.", "4 bis 7 Keys, oder so abgesprochen.", "8 Keys oder mehr, voller Bonus."][stufe]}</span><strong>× 1,${stufe}</strong>`;
   $("keys").style.setProperty("--p", n / 12 * 100 + "%"); $("keys").setAttribute("aria-valuetext", mehrzahl(n, "Key", "Keys"));
-  $("regeln").style.setProperty("--licht", [.12, .5, 1][stufe]);
+  $("regeln").style.setProperty("--licht", [.1, .4, .75][stufe]);
 }
 $("keys").addEventListener("input", zeigeBonus); zeigeBonus();
 
