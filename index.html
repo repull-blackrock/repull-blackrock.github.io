@@ -75,6 +75,16 @@ nav a { padding: .45rem 0; color: var(--knochen); font-size: 1.1rem; font-weight
 nav a:hover { color: var(--kerze); }
 nav .knopf { margin: 0; padding: .4em .95em .48em; font-size: 1.08rem; font-weight: 700; color: #fff; }
 .erst { margin-top: .9rem; }
+
+/* Countdown: liegt vorn auf dem Tisch, wie mit Glut ins Holz gebrannt */
+header { display: flex; flex-direction: column; align-items: center; }
+.frist { display: block; margin-top: auto; padding: 1.6rem 1.6rem .55rem; background: radial-gradient(closest-side, rgba(28, 10, 3, .78), rgba(28, 10, 3, .5) 55%, transparent) 50% 70% / 100% 118% no-repeat; color: var(--kerze); text-decoration: none; transform: perspective(30rem) rotateX(26deg); transform-origin: 50% 100%; text-shadow: 0 1px 1px #2a1006, 0 0 5px #2a1006, 0 0 20px rgba(255, 122, 30, .9); }
+.frist[hidden], .uhr[hidden] { display: none; }
+#fristtitel { display: block; font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); font-weight: 700; line-height: 1.15; }
+.uhr { display: flex; justify-content: center; gap: clamp(.7rem, 1.6vw, 1.15rem); margin-top: .1rem; }
+.uhr span { min-width: 2.1ch; font-size: clamp(2.3rem, 2rem + 1.3vw, 3.2rem); font-weight: 800; line-height: .95; font-variant-numeric: lining-nums tabular-nums; color: #ffe3b0; }
+.uhr small { display: block; margin-top: .1rem; font-size: 1.02rem; font-weight: 700; line-height: 1.1; color: var(--kerze); }
+.frist:hover .uhr span { color: #fff; }
 section { position: relative; scroll-margin-top: 3.7rem; }
 .wand { background: var(--nacht); }
 .mitte { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
@@ -279,6 +289,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
   <p id="text">Wir bauen die Gilde neu auf, als Repull. Sag kurz, ob du dabei bist, das dauert 30 Sekunden.</p>
   <a class="knopf" id="knopf" href="#zettel">Platz nehmen</a>
   <p class="erst nurfrei"><a href="#film">Erst den Film ansehen</a></p>
+  <a class="frist" id="frist" href="#raidtage" data-start="2027-02-24T19:30:00+01:00"><span id="fristtitel">Erster Raid am 24. Februar</span><span class="uhr" id="uhr" hidden></span></a>
 </header>
 
 <nav aria-label="Seite">
@@ -320,8 +331,9 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
       <dd>Das entscheidet ihr, gleiche Uhrzeit.
         <div class="wahlstand" id="wahlstand" hidden><b>Montag</b><i></i><span>0</span><b>Donnerstag</b><i></i><span>0</span></div>
         <span class="klein" id="wahltext"></span></dd>
-      <dt>Erst Heroic</dt>
-      <dd>Los geht's mit Patch 12.2.</dd>
+      <dt>Los geht's am 24. Februar</dt>
+      <dd>Mittwoch um 19:30 Uhr, erst Heroic in The Worldcore, dem neuen Raid aus Patch 12.2.
+        <span class="klein">Blizzard hat den Raidstart noch nicht fest bestätigt. Verschiebt er sich, verschieben wir mit.</span></dd>
     </dl>
   </div></div>
 </section>
@@ -502,6 +514,21 @@ form.addEventListener("submit", async e => {
   eigeneAntwort(daten);
   document.body.classList.add("sitzt"); window.scrollTo({ top: 0, behavior: "instant" }); $("titel").focus({ preventScroll: true });
 });
+/* Countdown auf dem Tisch. Während dem Raid steht da nur ein Satz, danach verschwindet er. */
+const PULL = Date.parse($("frist").dataset.start);
+function zeigeFrist() {
+  const rest = Math.ceil((PULL - Date.now()) / 1000);
+  if (rest <= -9000) { $("frist").hidden = true; return; }
+  $("uhr").hidden = rest <= 0;
+  if (rest <= 0) { $("fristtitel").textContent = "Pull! Wir sind gerade im Raid."; $("frist").removeAttribute("aria-label"); }
+  else {
+    const tage = Math.floor(rest / 86400), teile = [[Math.floor(rest / 3600) % 24, "Std"], [Math.floor(rest / 60) % 60, "Min"], [rest % 60, "Sek"]];
+    $("uhr").innerHTML = (tage ? `<span>${tage}<small>${tage === 1 ? "Tag" : "Tage"}</small></span>` : "") + teile.map(([n, t]) => `<span>${String(n).padStart(2, "0")}<small>${t}</small></span>`).join("");
+    $("frist").setAttribute("aria-label", `${$("fristtitel").textContent}, noch ${tage ? mehrzahl(tage, "Tag", "Tage") : `${teile[0][0]} Stunden und ${teile[1][0]} Minuten`}`);
+  }
+  setTimeout(zeigeFrist, 1000 - Date.now() % 1000);
+}
+
 
 /* Kerzen und Abstimmung: nur Zahlen aus einem Blatt, das keine Namen enthält */
 const STAND = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQnzD6WUxVuNzG2O0xn7E_c_H1-ayy7BozusUdK4Wb2XVXuzvh65zc-_Vb6Rq5Z8pyWjmGBxrxD6hnT/pub?gid=777&single=true&output=csv";
@@ -510,6 +537,7 @@ const HOEHEN = [74, 58, 82, 66, 50, 78, 62, 86, 54, 70, 60, 84, 52, 72, 64, 80, 
 $("tafel").innerHTML = HOEHEN.map((h, i) => `<li style="--h:${(h / 16 * .9 + 1.6).toFixed(2)}rem;--d:-${(i * .37 % 2.6).toFixed(2)}s"><svg viewBox="0 0 30 ${h + 34}" style="aspect-ratio:30/${h + 34}"><path class="flamme" fill="#ffb648" d="M15 2c6 9 8 13 8 18a8 8 0 0 1-16 0c0-5 2-9 8-18Z"/><path class="flamme" fill="#fff3cf" d="M15 13c3 5 4 6 4 9a4 4 0 0 1-8 0c0-3 1-4 4-9Z"/><path class="wachs" d="M3 38c0-3 5-4 12-4s12 1 12 4v${h - 4}H3Z"/><ellipse class="mulde" cx="15" cy="38" rx="10" ry="2.6"/><path class="docht" d="M15 27v10"/></svg></li>`).join("");
 let zahlen = null;
 const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+zeigeFrist();
 const reihe = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " und " + l.at(-1);
 function zeigeStand() {
   const z = zahlen, fest = z.fest, farben = KLASSEN.flatMap((k, i) => Array(z[k] || 0).fill(FARBEN[i]));
