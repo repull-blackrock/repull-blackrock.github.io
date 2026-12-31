@@ -190,6 +190,70 @@ form h2 { margin-bottom: 1.5rem; }
   .kills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+#bosse { padding: clamp(3.5rem, 9vh, 6rem) 0; background: var(--nacht); }
+#bosse h2 + .text { margin-top: .6rem; }
+.tisch { margin-top: 2rem; }
+.bossliste { display: none; }
+.bosswahl { width: 100%; min-height: 3rem; margin-bottom: 1.6rem; padding: .4rem .7rem .5rem; border: 1px solid var(--gold); border-radius: 4px; background: var(--holz); color: var(--knochen); font: 700 1.2rem/1.3 Alegreya, Palatino, Georgia, serif; cursor: pointer; }
+.bossliste button, .akte button { min-height: 2.75rem; padding: .35rem .85rem .45rem; border: 1px solid var(--kante); border-radius: 4px; background: var(--holz); color: var(--knochen); font: 500 1.08rem/1.25 Alegreya, Palatino, Georgia, serif; cursor: pointer; }
+.bossliste button { text-align: left; }
+.bossliste button:hover, .akte button:hover { border-color: var(--gold); }
+.bossliste [aria-pressed=true], .akte [aria-pressed=true] { background: var(--gold); border-color: var(--gold); color: #1c120c; font-weight: 700; }
+.akte { min-height: 34rem; }
+.akte h3 { font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem); }
+.akte h4 { margin: 1.4rem 0 .4rem; font-size: 1.25rem; font-weight: 700; color: var(--kerze); }
+.akte ul { padding-left: 1.15rem; font-size: 1.12rem; line-height: 1.42; }
+.akte li { margin-bottom: .4rem; }
+.akte li::marker { color: var(--gold); }
+.auswahl { display: flex; flex-wrap: wrap; gap: .4rem; }
+.akte .auswahl { margin: 1.3rem 0 .7rem; }
+.karte { margin: 0; }
+.karte .auswahl { margin: 0 0 .7rem; }
+.blatt { position: relative; padding: .5rem; background: radial-gradient(90% 90% at 45% 40%, #e6d3aa, #cfb27c 70%, #9a7743); box-shadow: inset 0 0 38px rgba(70, 38, 12, .55), 0 14px 34px -12px #000; }
+.blatt svg { display: block; width: 100%; height: auto; }
+.blatt text { font: 700 4.3px Alegreya, Palatino, Georgia, serif; fill: #24140a; paint-order: stroke; stroke: #e3cfa3; stroke-width: .9px; stroke-linejoin: round; }
+.blatt circle { stroke: #24140a; stroke-width: .45; }
+.blatt .grund { fill: rgba(88, 52, 20, .13); stroke: #5d3a1c; stroke-width: .7; }
+.blatt.leer { display: grid; place-items: center; aspect-ratio: 6 / 5; padding: 2rem; color: #2f1b0d; font-size: 1.35rem; font-weight: 700; text-align: center; text-wrap: balance; }
+.karte figcaption { margin-top: .7rem; font-size: 1.08rem; color: var(--rauch); }
+.akte details { margin-top: 1.4rem; }
+.akte summary { padding: .4rem 0; font-size: 1.15rem; font-weight: 700; color: var(--kerze); cursor: pointer; }
+.akte details h4 { margin-top: .8rem; font-size: 1.12rem; }
+.akte .klein { margin-top: 1.2rem; }
+@media (min-width: 40rem) { .blatt text { font-size: 3.5px; } }
+@media (min-width: 62rem) {
+  .tisch { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .bosswahl { display: none; }
+  .bossliste { display: grid; gap: .4rem; }
+  .bossliste h3 { font-size: 1.25rem; }
+  .bossliste h3:not(:first-child) { margin-top: 1.3rem; }
+  .akte.steht { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 2.2rem; align-items: start; }
+  .akte .kopf { grid-column: 1 / -1; margin-bottom: 1.2rem; }
+  .akte .job h4:first-child { margin-top: 0; }
+}
+@media (max-width: 61.99rem) { .akte .karte { margin-top: 1.1rem; } }
+
+#addon { padding: clamp(3.5rem, 9vh, 6rem) 0; background: radial-gradient(38rem 26rem at 78% 52%, rgba(90, 170, 255, .2), transparent), #0d0f14; }
+#addon .mitte { display: grid; gap: 3rem; align-items: center; }
+#addon .text { margin-top: .8rem; }
+.schritte { max-width: 36rem; margin-top: 1.4rem; padding-left: 1.4rem; font-size: 1.15rem; }
+.schritte li { margin-bottom: .55rem; padding-left: .3rem; }
+.schritte li::marker { color: var(--gold); font-weight: 700; }
+.pfad { color: var(--kerze); overflow-wrap: anywhere; }
+#addon .klein { max-width: 30rem; margin-top: .8rem; }
+.ki { text-align: center; }
+.stimme { display: grid; place-content: center; justify-items: center; gap: .7rem; width: 13.5rem; height: 13.5rem; margin: 0 auto; border: 2px solid #9fdcff; border-radius: 50%; background: radial-gradient(#17324a, #0b1826); color: #eaf7ff; font: 700 1.5rem/1 Alegreya, Palatino, Georgia, serif; box-shadow: 0 0 60px -6px rgba(120, 200, 255, .7); cursor: pointer; transition: box-shadow .3s; }
+.stimme:hover, .stimme.redet { box-shadow: 0 0 90px 4px rgba(120, 200, 255, .85); }
+.welle { display: flex; align-items: center; gap: .32rem; height: 3.4rem; }
+.welle i { width: .38rem; height: 100%; border-radius: .2rem; background: #9fdcff; transform: scaleY(.3); }
+.welle i:nth-child(2n) { transform: scaleY(.6); }
+.welle i:nth-child(3) { transform: scaleY(.95); }
+.redet .welle i { animation: reden .62s ease-in-out infinite alternate; }
+.redet .welle i:nth-child(2) { animation-delay: -.21s; } .redet .welle i:nth-child(3) { animation-delay: -.4s; } .redet .welle i:nth-child(4) { animation-delay: -.13s; } .redet .welle i:nth-child(5) { animation-delay: -.5s; }
+@keyframes reden { from { transform: scaleY(.18) } to { transform: scaleY(1) } }
+#spruch { max-width: 24rem; min-height: 5.2rem; margin: 1.6rem auto 0; font-size: 1.35rem; font-weight: 500; line-height: 1.3; text-wrap: balance; }
+@media (min-width: 56rem) { #addon .mitte { grid-template-columns: 1.15fr 1fr; } }
+
 dialog { width: min(94vw, 78rem, 142vh); max-width: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--knochen); overflow: visible; }
 dialog::backdrop { background: rgba(8, 5, 4, .92); }
 dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
@@ -199,7 +263,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
 #schluss .mitte { position: relative; margin-top: clamp(-5rem, -6vw, -1rem); padding-bottom: 3rem; }
 #schluss small { display: block; max-width: 46rem; margin: 3.5rem auto 0; font-size: 1rem; color: var(--rauch); text-wrap: balance; }
 @media (max-width: 30rem) { nav .weg { display: none; } nav a { font-size: 1.05rem; } #schluss video { min-height: 15rem; } .kachel strong { font-size: 1.12rem; } }
-@media (prefers-reduced-motion: reduce) { .an .flamme { animation: none } .wahlstand i::before, .bild img, .start { transition: none } }
+@media (prefers-reduced-motion: reduce) { .an .flamme, .redet .welle i { animation: none } .wahlstand i::before, .bild img, .start { transition: none } }
 
 .sitzt #anmeldung, .sitzt .nurfrei { display: none; }
 .sitzt header { min-height: 100vh; min-height: 100svh; }
@@ -221,7 +285,8 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
   <a class="weg" href="#film">Film</a>
   <a href="#raidtage">Raidtage</a>
   <a href="#regeln">Regeln</a>
-  <a href="#videos">Videos</a>
+  <a href="#bosse">Bosse</a>
+  <a class="weg" href="#videos">Videos</a>
   <a class="knopf nurfrei" href="#zettel">Platz nehmen</a>
 </nav>
 
@@ -327,6 +392,38 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
 </form>
 </section>
 
+<section id="bosse">
+  <div class="mitte">
+    <h2>So liegt der Boss</h2>
+    <p class="text">Wer wo steht und was dein Job ist, kurz erklärt. Such dir einen Boss aus.</p>
+    <div class="tisch">
+      <div class="bossliste" id="bossliste"></div>
+      <select class="bosswahl" id="bosswahl" aria-label="Welcher Boss?" hidden></select>
+      <div class="akte" id="akte"><p class="text">Die Karten liegen gleich auf dem Tisch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="addon">
+  <div class="mitte">
+    <div>
+      <h2>Nimm die KI mit in den Raid</h2>
+      <p class="text">Unser Addon zeigt dir im Spiel, bei welchem Boss du dabei bist, wo du stehst und was du wann ziehst. Die KI aus dem Film sagt es dir an.</p>
+      <ol class="schritte">
+        <li>Zip herunterladen und entpacken.</li>
+        <li>Den Ordner <b>Repull</b> nach <span class="pfad">World of Warcraft\_retail_\<wbr>Interface\AddOns</span> ziehen.</li>
+        <li>WoW neu starten und im Chat <b>/repull</b> eingeben.</li>
+      </ol>
+      <a class="knopf" href="Repull-Addon.zip" download>Addon herunterladen</a>
+      <span class="klein">Version 1.0.0, 2,6 MB. Ganz frisch und noch nicht im Raid getestet. Hakt was, sag im Discord Bescheid.</span>
+    </div>
+    <div class="ki">
+      <button class="stimme" id="stimme" aria-describedby="spruch"><span class="welle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Hör rein</button>
+      <p id="spruch" aria-live="polite">Sie hat Sprüche für Pull, Wipe und Kill.</p>
+    </div>
+  </div>
+</section>
+
 <section id="videos" class="wand">
   <div class="mitte">
     <h2>Unsere Filme</h2>
@@ -356,7 +453,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
   <div class="mitte">
     <h2>Hadi, ein Pull geht noch!</h2>
     <a class="knopf" href="https://discord.gg/PSpcgSY696">Zum Discord</a>
-    <small>Repull ist eine Gilde auf Blackrock. Die Filme sind mit KI-Werkzeugen gemacht, die Kills sind echt. World of Warcraft gehört Blizzard Entertainment, diese Fanseite hat mit Blizzard nichts zu tun. Anmeldung und Kerzenstand laufen über Google, die Videos über YouTube.</small>
+    <small>Repull ist eine Gilde auf Blackrock. Die Filme und die Stimme sind mit KI-Werkzeugen gemacht, die Kills sind echt. World of Warcraft gehört Blizzard Entertainment, diese Fanseite hat mit Blizzard nichts zu tun. Anmeldung und Kerzenstand laufen über Google, die Videos über YouTube.</small>
   </div>
 </footer>
 
@@ -464,6 +561,60 @@ document.addEventListener("click", e => {
 $("zu").addEventListener("click", () => $("kino").close());
 $("kino").addEventListener("click", e => { if (e.target === $("kino")) $("kino").close(); });
 $("kino").addEventListener("close", () => $("kino").querySelector(".leinwand").replaceChildren());
+
+/* Bosse: Texte und Stellungen kommen aus raid/wissen.json, genau wie beim Bot */
+const PUNKT = { boss: ["#a91f24", 5.2], tank: ["#2f6fb3", 3.6], heiler: ["#2f8a4b", 3.6], nah: ["#cf7a17", 3.6], fern: ["#7b4bb5", 3.6], g1: ["#cf7a17", 4], g2: ["#1f83a3", 4], add: ["#7c3417", 3.2], flaeche: ["#5f8a1f", 4.6], mitte: ["#3a6684", 6], weg: ["#7a6a55", 3], marke: ["#4a3826", 2.6] };
+const heil = t => String(t ?? "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), punkte = l => `<ul>${l.map(t => `<li>${heil(t)}</li>`).join("")}</ul>`;
+const JOBS = { tank: "Tank", heiler: "Heiler", dd: "DD" }, wahl = { boss: null, karte: 0, job: "dd" };
+function malKarte(s, titel) {
+  const raum = s.raum === "eckig" ? '<rect class="grund" x="3" y="3" width="114" height="94" rx="3"/>' : '<ellipse class="grund" cx="60" cy="50" rx="57" ry="47"/>';
+  return `<svg viewBox="0 0 120 100" role="img" aria-label="${heil(titel)}">${raum}${s.punkte.map(q => {
+    const [f, r] = PUNKT[q.art] || PUNKT.marke, x = 6 + q.x * 1.08, y = 6 + q.y * .88, zart = q.art === "flaeche" || q.art === "weg";
+    const [tx, ty, anker] = y < 88 ? [x < 22 ? Math.max(4, x - r) : x > 98 ? Math.min(116, x + r) : x, y + r + 3.7, x < 22 ? "start" : x > 98 ? "end" : "middle"] : x > 75 ? [x - r - 1.4, y + 1.1, "end"] : [x + r + 1.4, y + 1.1, "start"];
+    return [`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${zart ? ' fill-opacity=".45"' : ""}/>`, `<text x="${tx}" y="${ty}" text-anchor="${anker}">${heil(q.text)}</text>`];
+  }).reduce(([k, t], [a, b]) => [k + a, t + b], ["", ""]).join("")}</svg>`;
+}
+function zeigeBoss() {
+  const { r, b } = wahl.boss, st = b.stellung[wahl.karte], job = b[wahl.job] || [], druck = (art, w, an, t) => `<button data-${art}="${w}" aria-pressed="${an}">${heil(t)}</button>`;
+  $("bosswahl").value = b.id;
+  $("bossliste").querySelectorAll("button").forEach(k => k.setAttribute("aria-pressed", +k.dataset.boss === b.id));
+  $("akte").classList.add("steht");
+  $("akte").innerHTML = `<div class="kopf"><h3>${heil(b.en)}</h3><p class="text">${heil(b.satz)}</p></div>
+    <figure class="karte">${b.stellung.length > 1 ? `<div class="auswahl">${b.stellung.map((s, i) => druck("karte", i, i === wahl.karte, s.name)).join("")}</div>` : ""}${st ? `<div class="blatt">${malKarte(st, `Stellung bei ${b.en}, ${st.name}: ${st.punkte.map(p => p.text).join(", ")}`)}</div><figcaption>${heil(st.hinweis)}</figcaption>` : '<div class="blatt leer">Noch weiß. Die Karte zeichnen wir nach unseren ersten Pulls.</div>'}</figure>
+    <div class="job"><h4>Das gilt für alle</h4>${punkte(b.regeln)}
+    ${job.length ? `<div class="auswahl" role="group" aria-label="Deine Rolle">${Object.entries(JOBS).map(([k, t]) => druck("job", k, k === wahl.job, t)).join("")}</div>${punkte(job)}` : ""}
+    ${b.phasen?.length ? `<details><summary>Der Kampf Schritt für Schritt</summary>${b.phasen.map(p => `<h4>${heil(p.name)}</h4>${punkte(p.text)}`).join("")}</details>` : ""}
+    <p class="klein">${b.vorlaeufig ? `Stand vom Testserver, das kann sich bis zum Start noch ändern.` : `${heil(b.setup)}. Heldentum: ${heil(b.lust)}. Stand Patch ${heil(r.patch)}.`}</p></div>`;
+}
+async function holeBosse() {
+  try {
+    const { raids } = await (await fetch("raid/wissen.json")).json(), alle = raids.flatMap(r => r.bosse.map(b => ({ r, b })));
+    const titel = r => heil(r.raid) + (r.start ? `, ab ${new Date(r.start + "T12:00").toLocaleDateString("de-DE", { day: "numeric", month: "long" })}` : "");
+    const nimm = id => { Object.assign(wahl, { boss: alle.find(x => x.b.id === +id), karte: 0 }); zeigeBoss(); };
+    $("bossliste").innerHTML = raids.map(r => `<h3>${titel(r)}</h3>${r.bosse.map(b => `<button data-boss="${b.id}">${b.nr}. ${heil(b.en)}</button>`).join("")}`).join("");
+    $("bosswahl").innerHTML = raids.map(r => `<optgroup label="${titel(r)}">${r.bosse.map(b => `<option value="${b.id}">${b.nr}. ${heil(b.en)}</option>`).join("")}</optgroup>`).join("");
+    $("bosswahl").hidden = false;
+    $("bossliste").addEventListener("click", e => { const k = e.target.closest("button"); if (k) nimm(k.dataset.boss); });
+    $("bosswahl").addEventListener("change", e => nimm(e.target.value));
+    $("akte").addEventListener("click", e => {
+      const k = e.target.closest("button"); if (!k) return;
+      const art = "job" in k.dataset ? "job" : "karte", offen = $("akte").querySelector("details")?.open;
+      wahl[art] = art === "job" ? k.dataset.job : +k.dataset.karte; zeigeBoss();
+      if (offen) $("akte").querySelector("details").open = true;
+      $("akte").querySelector(`[data-${art}="${wahl[art]}"]`).focus({ preventScroll: true });
+    });
+    nimm(alle[0].b.id);
+  } catch { $("akte").innerHTML = '<p class="text">Die Karten laden gerade nicht. Lad die Seite bitte einmal neu.</p>'; }
+}
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); holeBosse(); } }, { rootMargin: "900px" }).observe($("bosse"));
+
+/* Stimme anhören, keiner kommt doppelt, bevor alle dran waren */
+const SPRUECHE = [["pull03", "Ihr wisst, was Arcadios sagt: Spielt schlau!"], ["wipe01", "Autsch! Das tat sogar mir weh, und ich hab gar keinen Körper!"], ["bereit02", "Essen, Flasche, Rune? Nein, das Bier zählt nicht als Flasche!"], ["wipe06", "Das war bestimmt das Internet. Es ist immer das Internet."], ["kill03", "Tschüss, Boss! War schön mit dir!"], ["wipe03", "Ich hab genau gesehen, wer das war. Aber ich sag nichts. Noch nicht."], ["repull05", "Nochmal! Und diesmal schlau!"], ["wipe12", "Seid mal kurz leise. Die Heiler weinen."]];
+const ton = new Audio(); let spruchNr = 0;
+const redet = an => $("stimme").classList.toggle("redet", an);
+["ended", "pause", "error"].forEach(e => ton.addEventListener(e, () => redet(false)));
+ton.addEventListener("playing", () => redet(true));
+$("stimme").addEventListener("click", () => { const [datei, text] = SPRUECHE[spruchNr++ % SPRUECHE.length]; ton.src = `stimme/${datei}.m4a`; $("spruch").textContent = `„${text}“`; ton.play().catch(() => redet(false)); });
 
 /* Ganz unten heben alle einmal die Waffen */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); $("ende").play().catch(() => {}); } }, { threshold: .45 }).observe($("ende"));
