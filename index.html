@@ -606,7 +606,8 @@ async function holeBosse() {
     nimm(alle[0].b.id);
   } catch { $("akte").innerHTML = '<p class="text">Die Karten laden gerade nicht. Lad die Seite bitte einmal neu.</p>'; }
 }
-new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); holeBosse(); } }, { rootMargin: "900px" }).observe($("bosse"));
+/* Erst wenn alles seine Höhe hat, stimmt auch der Sprung von einem Direktlink */
+addEventListener("load", async () => { await holeBosse(); if (location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" }); });
 
 /* Stimme anhören, keiner kommt doppelt, bevor alle dran waren */
 const SPRUECHE = [["pull03", "Ihr wisst, was Arcadios sagt: Spielt schlau!"], ["wipe01", "Autsch! Das tat sogar mir weh, und ich hab gar keinen Körper!"], ["bereit02", "Essen, Flasche, Rune? Nein, das Bier zählt nicht als Flasche!"], ["wipe06", "Das war bestimmt das Internet. Es ist immer das Internet."], ["kill03", "Tschüss, Boss! War schön mit dir!"], ["wipe03", "Ich hab genau gesehen, wer das war. Aber ich sag nichts. Noch nicht."], ["repull05", "Nochmal! Und diesmal schlau!"], ["wipe12", "Seid mal kurz leise. Die Heiler weinen."]];
