@@ -532,7 +532,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
 <section id="bosse">
   <div class="mitte">
     <h2>So liegt der Boss</h2>
-    <p class="text">Wer wo steht und was dein Job ist, kurz erklärt.<span id="kispruch" hidden> Mach einen Boss auf, dann erklärt die KI dir die Taktik.</span></p>
+    <p class="text">Wer wo steht und was dein Job ist, kurz erklärt.<span id="kispruch" hidden> Mach einen Boss auf, dann erklärt dir Swetlana die Taktik. Das ist unsere Raid-KI.</span></p>
     <div class="tisch">
       <div class="bossliste" id="bossliste"></div>
       <select class="bosswahl" id="bosswahl" aria-label="Welcher Boss?" hidden></select>
@@ -544,15 +544,15 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
 <section id="addon">
   <div class="mitte">
     <div>
-      <h2>Nimm die KI mit in den Raid</h2>
-      <p class="text">Unser Addon zeigt dir im Spiel, bei welchem Boss du dabei bist, wo du stehst und was du wann ziehst. Die KI aus dem Film sagt es dir an.</p>
+      <h2>Nimm Swetlana mit in den Raid</h2>
+      <p class="text">Unser Addon zeigt dir im Spiel, bei welchem Boss du dabei bist, wo du stehst und was du wann ziehst. Swetlana, unsere Raid-KI, sagt es dir an.</p>
       <ol class="schritte">
         <li>Zip herunterladen und entpacken.</li>
         <li>Den Ordner <b>Repull</b> nach <span class="pfad">World of Warcraft\_retail_\<wbr>Interface\AddOns</span> ziehen.</li>
         <li>WoW neu starten und im Chat <b>/repull</b> eingeben.</li>
       </ol>
       <a class="knopf" href="Repull-Addon.zip" download>Addon herunterladen</a>
-      <span class="klein">Version 1.0.2, 2,6 MB. Ganz frisch und noch nicht im Raid getestet. Hakt was, sag im Discord Bescheid.</span>
+      <span class="klein">Version 1.2.1, 11,3 MB. Ganz frisch und noch nicht im Raid getestet. Hakt was, sag im Discord Bescheid.</span>
     </div>
     <div class="ki">
       <button class="stimme" id="stimme" aria-describedby="spruch"><span class="welle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Hör rein</button>
@@ -719,8 +719,8 @@ $("kino").addEventListener("close", () => $("kino").querySelector(".leinwand").r
 const heil = t => String(t ?? "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), punkte = l => `<ul>${l.map(t => `<li>${heil(t)}</li>`).join("")}</ul>`;
 const JOBS = { tank: "Tank", heiler: "Heiler", dd: "DD" }, wahl = { boss: null, karte: 0, job: "dd" };
 let malKarte = () => "", taktik = {};
-/* Die KI erklärt: ein Stück nach dem anderen, jedes gehört zu einem Schritt auf der Karte */
-const rede = { id: 0, nr: 0, folge: [], text: "", ton: new Audio() };
+/* Swetlana erklärt: ein Stück nach dem anderen, jedes gehört zu einem Schritt auf der Karte */
+const rede = { gegruesst: false, id: 0, nr: 0, folge: [], text: "", ton: new Audio() };
 const merke = an => { try { localStorage.setItem("taktik", an ? "an" : "aus"); } catch {} };
 const vonAllein = () => { try { return localStorage.getItem("taktik") !== "aus"; } catch { return true; } };
 function schweig() { if (!rede.id) return; rede.id = 0; rede.ton.pause(); zeigeBoss(); }
@@ -729,7 +729,7 @@ function sprich(nr) {
   const [datei, schritt, text] = s; Object.assign(rede, { nr, text }); if (schritt) wahl.karte = schritt - 1;
   ton.pause(); rede.ton.src = `raid/ton/${datei}.m4a`; rede.ton.play().catch(e => { if (e.name !== "AbortError") schweig(); }); zeigeBoss();
 }
-function erklaere(id) { rede.id = id; rede.folge = [...taktik[id], taktik.ende[Math.floor(Math.random() * taktik.ende.length)]]; sprich(0); }
+function erklaere(id) { rede.id = id; const e = taktik.ende || [], a = rede.gegruesst ? [] : taktik.anfang || []; rede.gegruesst = true; rede.folge = [...a, ...taktik[id], ...(e.length ? [e[Math.floor(Math.random() * e.length)]] : [])]; sprich(0); }
 rede.ton.addEventListener("ended", () => { const id = rede.id; setTimeout(() => { if (rede.id && rede.id === id && rede.ton.ended) sprich(rede.nr + 1); }, 300); });
 rede.ton.addEventListener("error", schweig);
 function zeigeBoss() {
@@ -747,7 +747,7 @@ function zeigeBoss() {
 async function holeBosse() {
   try {
     const lies = async d => (await fetch(`raid/${d}.json`)).json(), [{ raids }, zeichner, gesprochen] = await Promise.all([lies("wissen"), import("./raid/karte.js"), lies("erklaerung").catch(() => ({}))]);
-    malKarte = zeichner.karteSvg; if (gesprochen.ende) { taktik = gesprochen; $("kispruch").hidden = false; }
+    malKarte = zeichner.karteSvg; taktik = gesprochen; $("kispruch").hidden = !gesprochen.ende;
     const alle = raids.flatMap(r => r.bosse.map(b => ({ r, b })));
     const titel = r => heil(r.raid) + (r.start ? `, ab ${new Date(r.start + "T12:00").toLocaleDateString("de-DE", { day: "numeric", month: "long" })}` : "");
     const nimm = (id, klick) => { schweig(); Object.assign(wahl, { boss: alle.find(x => x.b.id === +id), karte: 0 }); zeigeBoss(); if (klick && taktik[id] && vonAllein()) erklaere(+id); };
