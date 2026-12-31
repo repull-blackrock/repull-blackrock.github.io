@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Repull: Bist du dabei?</title>
-<meta name="description" content="Wir bauen die Gilde neu auf. Dein Platz ist noch frei.">
-<meta name="robots" content="noindex">
+<title>Repull: WoW-Gilde auf Blackrock</title>
+<meta name="description" content="Wir bauen die Gilde neu auf, als Repull. Film, Raidtage, Regeln und dein Platz am Tisch.">
 <meta name="theme-color" content="#120d0b">
 <meta property="og:title" content="Repull: Bist du dabei?">
 <meta property="og:description" content="Wir bauen die Gilde neu auf. Dein Platz ist noch frei.">
@@ -71,7 +70,138 @@ input[type=text]:focus, textarea:focus { outline: 2px solid var(--kerze); outlin
 a { color: var(--gold); }
 .fuss { margin-top: 1.4rem; font-size: 1rem; color: var(--rauch); }
 
-.sitzt form { display: none; }
+nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: clamp(.9rem, 3.5vw, 2.4rem); min-height: 3.75rem; padding: .4rem 1rem; background: rgba(18, 13, 11, .95); border-bottom: 1px solid var(--kante); }
+nav a { padding: .45rem 0; color: var(--knochen); font-size: 1.1rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+nav a:hover { color: var(--kerze); }
+nav .knopf { margin: 0; padding: .4em .95em .48em; font-size: 1.08rem; font-weight: 700; color: #fff; }
+.erst { margin-top: .9rem; }
+section { position: relative; scroll-margin-top: 3.7rem; }
+.wand { background: var(--nacht); }
+.mitte { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+h2 { font-size: clamp(2rem, 1.45rem + 2.3vw, 3.3rem); font-weight: 800; line-height: 1.1; color: var(--gold); text-wrap: balance; }
+h3 { font-size: 1.45rem; font-weight: 700; line-height: 1.25; color: var(--kerze); }
+.text { max-width: 36rem; font-size: 1.2rem; text-wrap: pretty; }
+
+#film { padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(3.5rem, 9vh, 6rem); }
+.kino { display: grid; gap: 1.75rem 2.5rem; }
+.kino h2 { grid-column: 1 / -1; }
+.leinwand { position: relative; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 90px -20px rgba(227, 143, 62, .45); }
+.leinwand iframe, .leinwand img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.leinwand a { position: absolute; inset: 0; display: grid; place-items: center; }
+.start { position: relative; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; border-radius: 50%; background: var(--blut); border: 2px solid #ff9f8f; transition: transform .2s, background .2s; }
+.start::after { content: ""; margin-left: .35rem; border: solid transparent; border-width: 1rem 0 1rem 1.6rem; border-left-color: #fff; }
+.leinwand a:hover .start { transform: scale(1.08); background: #c4282e; }
+.kapitel { list-style: none; padding: 0; margin-top: .6rem; }
+.kapitel a { display: flex; gap: .8rem; padding: .5rem 0; color: var(--knochen); font-size: 1.15rem; line-height: 1.3; text-decoration: none; border-bottom: 1px solid #33241b; }
+.kapitel a:hover { color: var(--kerze); }
+.kapitel span { min-width: 2.4rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+@media (min-width: 64rem) { .kino { grid-template-columns: minmax(0, 1fr) 16rem; } }
+
+.szene { background: var(--nacht); overflow: hidden; }
+.szene > img { display: block; width: 100%; height: auto; min-height: 17rem; object-fit: cover; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+#kader > img { object-position: 0 50%; }
+.szene .mitte { position: relative; margin-top: -2.5rem; padding-bottom: 3.5rem; }
+.tage { margin: 1.75rem 0 0; }
+.tage dt { font-size: 1.6rem; font-weight: 700; line-height: 1.2; color: var(--kerze); }
+.tage dd { margin: .15rem 0 1.5rem; font-size: 1.2rem; }
+.wahlstand { display: grid; grid-template-columns: auto minmax(0, 1fr) 2.2rem; gap: .5rem .9rem; align-items: center; max-width: 25rem; margin: .6rem 0 .5rem; }
+.wahlstand[hidden] { display: none; }
+.wahlstand b { font-weight: 700; }
+.wahlstand i { display: block; height: .85rem; border-radius: 2px; background: rgba(241, 232, 217, .16); }
+.wahlstand i::before { content: ""; display: block; height: 100%; width: calc(var(--n, 0) * 100%); border-radius: 2px; background: var(--gold); transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+.wahlstand span { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (min-width: 72rem) {
+  .szene { display: grid; align-items: center; min-height: min(46rem, 92vh); }
+  .szene > img { position: absolute; inset: 0; height: 100%; -webkit-mask: none; mask: none; }
+  .szene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(18, 13, 11, .97) 12%, rgba(18, 13, 11, .8) 38%, transparent 66%), linear-gradient(var(--nacht), transparent 14%, transparent 86%, var(--nacht)); }
+  .szene .mitte { z-index: 2; margin-top: 0; padding-block: 4.5rem; }
+  .szene .spalte { max-width: 30rem; }
+  .rechts .spalte { max-width: 35rem; margin-left: auto; }
+  .rechts::before { background: linear-gradient(270deg, rgba(18, 13, 11, .97) 22%, rgba(18, 13, 11, .86) 50%, transparent 74%), linear-gradient(var(--nacht), transparent 14%, transparent 86%, var(--nacht)); }
+  #raidtage > img { object-position: 60% 40%; left: 14%; width: 86%; }
+}
+
+#stand { padding: clamp(3.5rem, 9vh, 6rem) 0; text-align: center; background: radial-gradient(60rem 24rem at 50% 62%, rgba(255, 158, 66, calc(.07 + var(--hell, 0) * .34)), transparent), var(--nacht); transition: --hell 1s; }
+#stand .text { margin: .9rem auto 0; }
+.tafel { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2.2rem 0; margin: 3.2rem auto 0; padding: 0; list-style: none; }
+.tafel li { position: relative; display: grid; place-items: end center; height: 8.6rem; border-bottom: 10px solid #4a2f1f; background: linear-gradient(#7a5236, #7a5236) bottom / 100% 2px no-repeat; }
+.tafel svg { display: block; width: min(1.7rem, 74%); height: auto; overflow: visible; margin-bottom: 1px; }
+.wachs { fill: #6a5b4c; transition: fill .8s; }
+.mulde { fill: #4b3f35; }
+.an .mulde { fill: #ffd694; opacity: .75; }
+.docht { stroke: #a08b74; stroke-width: 2; stroke-linecap: round; }
+.an .docht { stroke: #2a1a10; }
+.flamme { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transition: opacity .8s; }
+.an .wachs { fill: var(--k, #efe0c4); }
+.an .flamme { opacity: 1; animation: zuengeln 2.6s ease-in-out infinite; animation-delay: var(--d); }
+.an::before { content: ""; position: absolute; left: 50%; bottom: calc(var(--h) - 1.2rem); width: 6rem; height: 6rem; translate: -50% 50%; border-radius: 50%; background: radial-gradient(rgba(255, 190, 100, .42), transparent 66%); pointer-events: none; }
+@keyframes zuengeln { 0%, 100% { transform: scale(1, 1) } 25% { transform: scale(.93, 1.09) skewX(2deg) } 55% { transform: scale(1.05, .94) } 78% { transform: scale(.96, 1.06) skewX(-3deg) } }
+.gesucht { margin-top: 2rem; font-size: 1.2rem; }
+@media (min-width: 48rem) { .tafel { grid-template-columns: repeat(20, 1fr); } .tafel svg { width: min(1.9rem, 66%); } }
+
+#regeln { --b: max(100vw, 66rem); padding: clamp(3.5rem, 9vh, 6rem) 0 calc(var(--b) * .112); overflow: hidden; background: #0d0f14; text-align: center; }
+#regeln::before { content: ""; position: absolute; left: 50%; bottom: 0; width: var(--b); aspect-ratio: 3120 / 1328; transform: translateX(-50%); background: url(buch.webp) center / 100% 100%; -webkit-mask: linear-gradient(transparent, #000 40%); mask: linear-gradient(transparent, #000 40%); }
+#regeln::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--b) * .1); width: calc(var(--b) * .42); height: calc(var(--b) * .3); transform: translateX(-50%); background: radial-gradient(50% 78% at 50% 100%, rgba(120, 200, 255, .55), transparent); opacity: var(--licht, .5); transition: opacity .35s; pointer-events: none; }
+#regeln > * { position: relative; z-index: 1; }
+#regeln .text { margin: .9rem auto 0; }
+.drei { display: grid; gap: 1.4rem 2.5rem; margin: 2.4rem auto 0; padding: 0; list-style: none; max-width: 60rem; font-size: 1.15rem; }
+.drei .klein { font-size: 1.1rem; }
+@media (min-width: 46rem) { .drei { grid-template-columns: repeat(3, 1fr); } }
+.keys { max-width: 34rem; margin: 3rem auto 0; }
+.keys label { display: block; font-size: 1.35rem; font-weight: 700; }
+.keys input { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: .5rem 0 0; background: transparent; cursor: pointer; }
+.keys input::-webkit-slider-runnable-track { height: .55rem; border-radius: .3rem; background: linear-gradient(90deg, #9fdcff var(--p, 40%), rgba(159, 220, 255, .2) var(--p, 40%)); }
+.keys input::-moz-range-track { height: .55rem; border-radius: .3rem; background: linear-gradient(90deg, #9fdcff var(--p, 40%), rgba(159, 220, 255, .2) var(--p, 40%)); }
+.keys input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.9rem; height: 1.9rem; margin-top: -.68rem; border: 0; border-radius: 50%; background: #eaf7ff; box-shadow: 0 0 22px 4px rgba(120, 200, 255, .75); }
+.keys input::-moz-range-thumb { width: 1.9rem; height: 1.9rem; border: 0; border-radius: 50%; background: #eaf7ff; box-shadow: 0 0 22px 4px rgba(120, 200, 255, .75); }
+.keys output { display: block; min-height: 10.5rem; }
+.keys output strong { display: block; font-size: clamp(5rem, 3.6rem + 5vw, 7.5rem); font-weight: 800; line-height: 1.05; color: #f3fbff; text-shadow: 0 0 34px rgba(120, 200, 255, .95), 0 0 90px rgba(90, 170, 255, .7); font-variant-numeric: lining-nums; }
+.keys output span { font-size: 1.25rem; font-weight: 500; text-shadow: 0 1px 10px #000, 0 0 3px #000; }
+
+.kader { margin: 1.5rem 0 0; }
+.kader dt { font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: var(--kerze); }
+.kader dd { margin: .1rem 0 1.05rem; font-size: 1.15rem; line-height: 1.42; }
+
+#anmeldung { padding: clamp(4rem, 16vh, 9rem) 1rem; }
+form h2 { margin-bottom: 1.5rem; }
+
+#videos { padding: clamp(3.5rem, 9vh, 6rem) 0; }
+.reihe { display: grid; gap: 1.75rem 1.4rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.kachel { display: block; color: var(--knochen); text-decoration: none; }
+.kachel strong { display: block; margin-top: .6rem; font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+.bild { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
+.bild img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.bild::after { content: ""; position: absolute; left: .7rem; bottom: .7rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--blut); }
+.bild::before { content: ""; position: absolute; z-index: 1; left: 1.62rem; bottom: 1.4rem; border: solid transparent; border-width: .5rem 0 .5rem .8rem; border-left-color: #fff; }
+.kachel:hover strong { color: var(--kerze); }
+.kachel:hover img { transform: scale(1.04); }
+.filme li:first-child strong { font-size: 1.7rem; }
+#videos h2 + .text { margin-top: .6rem; }
+#videos h2:not(:first-child) { margin-top: 4.5rem; font-size: clamp(1.7rem, 1.35rem + 1.5vw, 2.4rem); }
+.kills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kills .bild { border: 7px solid #4a2f1f; outline: 1px solid #7a5236; outline-offset: -8px; }
+@media (min-width: 52rem) {
+  .filme { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filme li:first-child { grid-column: 1 / -1; }
+  .filme li:first-child a { display: grid; grid-template-columns: minmax(0, 1.9fr) 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 2.2rem; }
+  .filme li:first-child .bild { grid-row: 1 / -1; }
+  .filme li:first-child strong { grid-row: 2; margin: 0; font-size: 2.4rem; }
+  .filme li:first-child .klein { grid-row: 3; margin-top: .4rem; font-size: 1.15rem; }
+  .kills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+dialog { width: min(94vw, 78rem, 142vh); max-width: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--knochen); overflow: visible; }
+dialog::backdrop { background: rgba(8, 5, 4, .92); }
+dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
+
+#schluss { background: var(--nacht); text-align: center; }
+#schluss video { display: block; width: 100%; max-height: 82vh; aspect-ratio: 1280 / 549; object-fit: cover; -webkit-mask: linear-gradient(transparent, #000 16%, #000 70%, transparent); mask: linear-gradient(transparent, #000 16%, #000 70%, transparent); }
+#schluss .mitte { position: relative; margin-top: clamp(-5rem, -6vw, -1rem); padding-bottom: 3rem; }
+#schluss small { display: block; max-width: 46rem; margin: 3.5rem auto 0; font-size: 1rem; color: var(--rauch); text-wrap: balance; }
+@media (max-width: 30rem) { nav .weg { display: none; } nav a { font-size: 1.05rem; } #schluss video { min-height: 15rem; } .kachel strong { font-size: 1.12rem; } }
+@media (prefers-reduced-motion: reduce) { .an .flamme { animation: none } .wahlstand i::before, .bild img, .start { transition: none } }
+
+.sitzt #anmeldung, .sitzt .nurfrei { display: none; }
 .sitzt header { min-height: 100vh; min-height: 100svh; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .schein { animation: none } .schild { transition: none } }
 </style>
@@ -84,9 +214,103 @@ a { color: var(--gold); }
   <h1 id="titel" tabindex="-1">Dein Platz ist noch frei.</h1>
   <p id="text">Wir bauen die Gilde neu auf, als Repull. Sag kurz, ob du dabei bist, das dauert 30 Sekunden.</p>
   <a class="knopf" id="knopf" href="#zettel">Platz nehmen</a>
+  <p class="erst nurfrei"><a href="#film">Erst den Film ansehen</a></p>
 </header>
 
+<nav aria-label="Seite">
+  <a class="weg" href="#film">Film</a>
+  <a href="#raidtage">Raidtage</a>
+  <a href="#regeln">Regeln</a>
+  <a href="#videos">Videos</a>
+  <a class="knopf nurfrei" href="#zettel">Platz nehmen</a>
+</nav>
+
+<main>
+<section id="film" class="wand">
+  <div class="mitte kino">
+    <h2>Eine leere Halle und eine Idee</h2>
+    <div class="leinwand" id="leinwand"><a href="https://youtu.be/nG2_inGbqAE" data-zeit="0" aria-label="Repull-Film abspielen, 5 Minuten"><img src="v/nG2_inGbqAE.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="start"></span></a></div>
+    <div>
+      <h3>Direkt zur Stelle springen</h3>
+      <ul class="kapitel">
+      <li><a href="https://youtu.be/nG2_inGbqAE?t=0" data-zeit="0"><span>0:00</span> Allein in der Halle</a></li>
+      <li><a href="https://youtu.be/nG2_inGbqAE?t=88" data-zeit="88"><span>1:28</span> Die Idee</a></li>
+      <li><a href="https://youtu.be/nG2_inGbqAE?t=130" data-zeit="130"><span>2:10</span> So läuft der Loot</a></li>
+      <li><a href="https://youtu.be/nG2_inGbqAE?t=177" data-zeit="177"><span>2:57</span> So läuft der Kader</a></li>
+      <li><a href="https://youtu.be/nG2_inGbqAE?t=244" data-zeit="244"><span>4:04</span> Die Tür geht auf</a></li>
+      <li><a href="https://youtu.be/nG2_inGbqAE?t=282" data-zeit="282"><span>4:42</span> Euer Platz ist noch frei</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="raidtage" class="szene">
+  <img src="kamin.webp" alt="Arcadios sitzt am Kamin der Gildenhalle und erklärt den Plan" width="1920" height="823" loading="lazy" decoding="async">
+  <div class="mitte"><div class="spalte">
+    <h2>Zwei Abende die Woche</h2>
+    <dl class="tage">
+      <dt>Mittwoch steht fest</dt>
+      <dd>19:30 bis 22:00 Uhr</dd>
+      <dt>Montag oder Donnerstag?</dt>
+      <dd>Das entscheidet ihr, gleiche Uhrzeit.
+        <div class="wahlstand" id="wahlstand" hidden><b>Montag</b><i></i><span>0</span><b>Donnerstag</b><i></i><span>0</span></div>
+        <span class="klein" id="wahltext"></span></dd>
+      <dt>Erst Heroic</dt>
+      <dd>Los geht's mit Patch 12.2.</dd>
+    </dl>
+  </div></div>
+</section>
+
+<section id="stand">
+  <div class="mitte">
+    <h2 id="kerzentitel">20 Plätze, 20 Kerzen</h2>
+    <p class="text">Für jeden, der fest zusagt, geht eine Kerze an, in der Farbe seiner Klasse.</p>
+    <ul class="tafel" id="tafel" aria-hidden="true"></ul>
+    <p class="gesucht" id="gesucht">Gesucht: 2 Tanks, 5 Heiler und jede Menge Schaden.</p>
+    <a class="knopf nurfrei" href="#zettel">Platz nehmen</a>
+  </div>
+</section>
+
+<section id="regeln">
+  <div class="mitte">
+    <h2>So läuft der Loot</h2>
+    <p class="text">Masterloot: Alles landet beim Raidlead, und der gibt es weiter. Wer dran ist, rechnet die KI aus deinem Sim, deiner Anwesenheit und deinen Keys.</p>
+    <ul class="drei">
+      <li><h3>Gerade was bekommen?</h3>Dann sind kurz die anderen dran. Es zählen die Teile aus den letzten zwei Wochen.</li>
+      <li><h3>Die Liste sieht jeder</h3>Mit allen Gründen, ab Patch 12.2 hier auf der Seite.</li>
+      <li><h3>Nicht einverstanden?</h3>Meckern bitte erst nach dem Raid.</li>
+    </ul>
+    <div class="keys">
+      <label for="keys">Wie viele Keys läufst du pro Woche?</label>
+      <input type="range" id="keys" min="0" max="12" value="5">
+      <output for="keys" id="bonus"></output>
+    </div>
+  </div>
+</section>
+
+<section id="kader" class="szene rechts">
+  <img src="bank.webp" alt="Ein Ork schläft auf der Bank in der Gildenhalle" width="1920" height="823" loading="lazy" decoding="async">
+  <div class="mitte"><div class="spalte">
+    <h2>So läuft der Kader</h2>
+    <dl class="kader">
+      <dt>Heroic: Wer angemeldet ist, kommt mit</dt>
+      <dd>Der Kern ist automatisch dabei und meldet sich nur ab, spätestens am Vorabend.</dd>
+      <dt>Mythic-Progress: Da spielen die Besten</dt>
+      <dd>Es zählen Leistung, Zuverlässigkeit und was der Boss braucht. Kein Freundschaftsbonus.</dd>
+      <dt>Mythic-Farm: Da wird getauscht</dt>
+      <dd>Wer noch Loot braucht, kommt rein. Keiner soll zwei Bosse hintereinander draußen sitzen.</dd>
+      <dt>Die Bank zählt beim Loot voll als dabei</dt>
+      <dd>Schlafen ist also erlaubt.</dd>
+      <dt>Zweimal ohne ein Wort gefehlt?</dt>
+      <dd>Dann bist du raus aus dem Kern.</dd>
+    </dl>
+    <p class="text">Die KI stellt auf, das letzte Wort hat der Raidlead.</p>
+  </div></div>
+</section>
+
+<section id="anmeldung">
 <form id="zettel" novalidate>
+  <h2>Nimm Platz</h2>
   <div class="namen">
     <div class="feld" data-pflicht><label for="dc">Wie heißt du in Discord?</label><input type="text" id="dc" name="entry.257875807" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="hinweis">Trag deinen Discord-Namen ein.</p></div>
     <div class="feld" data-pflicht><label for="char">Wie heißt dein Charakter?</label><input type="text" id="char" name="entry.1573156300" maxlength="40" autocomplete="off" spellcheck="false"><p class="hinweis">Trag deinen Charnamen ein.</p></div>
@@ -101,6 +325,43 @@ a { color: var(--gold); }
   <p id="panne" role="alert">Das ging gerade nicht raus. Prüf dein Internet und drück nochmal auf Absenden, oder nimm das <a href="https://forms.gle/4MbLLZbe4X7Xrwu47">Google-Formular</a>.</p>
   <p class="fuss">Deine Antwort geht über ein Google-Formular an Arcadios. Fragen? Komm in unser <a href="https://discord.gg/PSpcgSY696">Discord</a>.</p>
 </form>
+</section>
+
+<section id="videos" class="wand">
+  <div class="mitte">
+    <h2>Unsere Filme</h2>
+    <ul class="reihe filme">
+    <li><a class="kachel" href="https://youtu.be/mmjjaLZphnE" data-film="mmjjaLZphnE"><span class="bild"><img src="v/mmjjaLZphnE.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></span><strong>Vier Gilden. Eine Familie.</strong><span class="klein">24 Minuten, 2026</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/GTzWrlPyzRE" data-film="GTzWrlPyzRE"><span class="bild"><img src="v/GTzWrlPyzRE.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>„+12 wird easy.“</strong><span class="klein">M+ Film, 3 Minuten, 2026</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/Vt7195xa9IA" data-film="Vt7195xa9IA"><span class="bild"><img src="v/Vt7195xa9IA.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>FATE vs Argus</strong><span class="klein">Anime, 4 Minuten, 2026</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/rSkNmwlhEAE" data-film="rSkNmwlhEAE"><span class="bild"><img src="v/rSkNmwlhEAE.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Der letzte Pull</strong><span class="klein">Anime, 8 Minuten, 2026</span></a></li>
+    </ul>
+    <h2>An der Wand: die alten Kills</h2>
+    <ul class="reihe kills">
+    <li><a class="kachel" href="https://youtu.be/QAFv4YYXalU" data-film="QAFv4YYXalU"><span class="bild"><img src="v/QAFv4YYXalU.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Nymue</strong><span class="klein">FATE, Februar 2024</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/GnM1WOwndpw" target="_blank" rel="noopener"><span class="bild"><img src="v/GnM1WOwndpw.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Larodar</strong><span class="klein">FATE, Januar 2024, läuft auf YouTube</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/R4PVJLxd45Q" data-film="R4PVJLxd45Q"><span class="bild"><img src="v/R4PVJLxd45Q.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Council of Dreams</strong><span class="klein">FATE, Januar 2024</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/ZdPmVSzWi7g" data-film="ZdPmVSzWi7g"><span class="bild"><img src="v/ZdPmVSzWi7g.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Volcoross</strong><span class="klein">FATE, Dezember 2023</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/rw4NsFTg2Eo" data-film="rw4NsFTg2Eo"><span class="bild"><img src="v/rw4NsFTg2Eo.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Igira</strong><span class="klein">FATE, Dezember 2023</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/IAcLpA_WPz8" target="_blank" rel="noopener"><span class="bild"><img src="v/IAcLpA_WPz8.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Gnarlroot</strong><span class="klein">FATE, Dezember 2023, läuft auf YouTube</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/dbMzXiu4phk" data-film="dbMzXiu4phk"><span class="bild"><img src="v/dbMzXiu4phk.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Terros, First Kill</strong><span class="klein">eXo, Februar 2023</span></a></li>
+    <li><a class="kachel" href="https://youtu.be/s2IOYGg1Q18" data-film="s2IOYGg1Q18"><span class="bild"><img src="v/s2IOYGg1Q18.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><strong>Doch keine gute Idee</strong><span class="klein">Kein Kill, 2021</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer id="schluss">
+  <video id="ende" src="ende.mp4" poster="ende.webp" width="1280" height="549" muted playsinline preload="none" aria-label="Die Gilde hebt in der Halle die Waffen"></video>
+  <div class="mitte">
+    <h2>Hadi, ein Pull geht noch!</h2>
+    <a class="knopf" href="https://discord.gg/PSpcgSY696">Zum Discord</a>
+    <small>Repull ist eine Gilde auf Blackrock. Die Filme sind mit KI-Werkzeugen gemacht, die Kills sind echt. World of Warcraft gehört Blizzard Entertainment, diese Fanseite hat mit Blizzard nichts zu tun. Anmeldung und Kerzenstand laufen über Google, die Videos über YouTube.</small>
+  </div>
+</footer>
+
+<dialog id="kino" aria-label="Video"><button class="knopf" id="zu">Schließen</button><div class="leinwand"></div></dialog>
+
 
 <script>
 const ZIEL = "https://docs.google.com/forms/d/e/1FAIpQLSdUfiw12ub8huhEinJWFD4kv9VmQwjk6TKTb68Yl6fIH1zxBQ/formResponse";
@@ -138,8 +399,74 @@ form.addEventListener("submit", async e => {
   $("titel").textContent = DANKE[daten.get("entry.1410143235")];
   $("text").textContent = "Danke, deine Antwort ist abgeschickt. Alles Weitere kommt in Discord.";
   $("knopf").textContent = "Zum Discord"; $("knopf").href = "https://discord.gg/PSpcgSY696";
+  eigeneAntwort(daten);
   document.body.classList.add("sitzt"); window.scrollTo({ top: 0, behavior: "instant" }); $("titel").focus({ preventScroll: true });
 });
+
+/* Kerzen und Abstimmung: nur Zahlen aus einem Blatt, das keine Namen enthält */
+const STAND = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQnzD6WUxVuNzG2O0xn7E_c_H1-ayy7BozusUdK4Wb2XVXuzvh65zc-_Vb6Rq5Z8pyWjmGBxrxD6hnT/pub?gid=777&single=true&output=csv";
+const klassenfeld = document.querySelector('[data-name="entry.1731942187"]'), KLASSEN = klassenfeld.dataset.wahl.split("|"), FARBEN = klassenfeld.dataset.farben.split("|");
+const HOEHEN = [74, 58, 82, 66, 50, 78, 62, 86, 54, 70, 60, 84, 52, 72, 64, 80, 56, 76, 68, 48];
+$("tafel").innerHTML = HOEHEN.map((h, i) => `<li style="--h:${(h / 16 * .9 + 1.6).toFixed(2)}rem;--d:-${(i * .37 % 2.6).toFixed(2)}s"><svg viewBox="0 0 30 ${h + 34}" style="aspect-ratio:30/${h + 34}"><path class="flamme" fill="#ffb648" d="M15 2c6 9 8 13 8 18a8 8 0 0 1-16 0c0-5 2-9 8-18Z"/><path class="flamme" fill="#fff3cf" d="M15 13c3 5 4 6 4 9a4 4 0 0 1-8 0c0-3 1-4 4-9Z"/><path class="wachs" d="M3 38c0-3 5-4 12-4s12 1 12 4v${h - 4}H3Z"/><ellipse class="mulde" cx="15" cy="38" rx="10" ry="2.6"/><path class="docht" d="M15 27v10"/></svg></li>`).join("");
+let zahlen = null;
+const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+const reihe = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " und " + l.at(-1);
+function zeigeStand() {
+  const z = zahlen, fest = z.fest, farben = KLASSEN.flatMap((k, i) => Array(z[k] || 0).fill(FARBEN[i]));
+  [...$("tafel").children].forEach((li, i) => { const an = i < fest; li.classList.toggle("an", an); if (an && farben[i]) li.style.setProperty("--k", farben[i]); });
+  $("stand").style.setProperty("--hell", Math.min(1, fest / 20));
+  $("kerzentitel").textContent = !fest ? "Noch brennt keine Kerze" : fest < 20 ? `${fest} von 20 Kerzen ${fest === 1 ? "brennt" : "brennen"}` : fest === 20 ? "Alle 20 Kerzen brennen" : `Alle 20 Kerzen brennen, ${mehrzahl(fest - 20, "wartet", "warten")} auf der Bank`;
+  const fehlt = [];
+  if (z.Tank < 2) fehlt.push(mehrzahl(2 - z.Tank, "Tank", "Tanks"));
+  if (z.Heiler < 5) fehlt.push(mehrzahl(5 - z.Heiler, "Heiler", "Heiler"));
+  const da = [z.Tank && mehrzahl(z.Tank, "Tank", "Tanks"), z.Heiler && mehrzahl(z.Heiler, "Heiler", "Heiler"), z.Nahkampf && `${z.Nahkampf} für den Nahkampf`, z.Fernkampf && `${z.Fernkampf} für den Fernkampf`].filter(Boolean);
+  $("gesucht").textContent = (da.length ? `Schon da: ${reihe(da)}. ` : "") + (fehlt.length ? `Gesucht: ${da.length ? "noch " : ""}${reihe([...fehlt, ...(fest < 20 ? ["jede Menge Schaden"] : [])])}.` : fest < 20 ? "Schaden geht immer." : "");
+  const w = $("wahlstand"), mo = z.Montag, don = z.Donnerstag, max = Math.max(mo, don);
+  w.hidden = !max;
+  [mo, don].forEach((n, i) => { w.querySelectorAll("i")[i].style.setProperty("--n", max ? n / max : 0); w.querySelectorAll("span")[i].textContent = n; });
+  $("wahltext").textContent = !max ? "Noch keine Stimme da. Deine zählt als erste." : mo === don ? "Gerade steht es gleich." : `Gerade liegt ${mo > don ? "Montag" : "Donnerstag"} vorn.`;
+}
+async function holeStand() {
+  try {
+    const t = await (await fetch(STAND)).text(), neu = Object.fromEntries(t.trim().split(/\r?\n/).map(z => z.split(",")).map(([k, n]) => [k, parseInt(n, 10)]));
+    if (!("ende" in neu) || !Number.isInteger(neu.fest)) return;
+    zahlen = neu; zeigeStand();
+  } catch { /* ohne Zähler bleibt der feste Text stehen */ }
+}
+holeStand();
+function eigeneAntwort(d) {
+  const dabei = d.get("entry.1410143235"), tag = d.get("entry.27896242");
+  if (!zahlen || dabei === "Nein") return;
+  const dazu = tag === "Beides geht" ? ["Montag", "Donnerstag"] : [tag];
+  if (dabei === "Ja, fest") dazu.push("fest", d.get("entry.1731942187"), ...d.getAll("entry.152596746"));
+  dazu.forEach(k => { if (k in zahlen) zahlen[k]++; });
+  zeigeStand();
+}
+
+/* M+ Bonus im Buch */
+function zeigeBonus() {
+  const n = +$("keys").value, stufe = n >= 8 ? 2 : n >= 4 ? 1 : 0;
+  $("bonus").innerHTML = `<strong>× 1,${stufe}</strong><span>${["Nur Raid ist auch okay.", "4 bis 7 Keys, oder so abgesprochen.", "8 Keys oder mehr, voller Bonus."][stufe]}</span>`;
+  $("keys").style.setProperty("--p", n / 12 * 100 + "%"); $("keys").setAttribute("aria-valuetext", mehrzahl(n, "Key", "Keys"));
+  $("regeln").style.setProperty("--licht", [.12, .5, 1][stufe]);
+}
+$("keys").addEventListener("input", zeigeBonus); zeigeBonus();
+
+/* Videos laden erst beim Klick */
+const spieler = (id, zeit) => { const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${zeit}`; f.title = "YouTube-Video"; f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; return f; };
+const normalerKlick = e => !(e.ctrlKey || e.metaKey || e.shiftKey || e.button);
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-zeit], [data-film]"); if (!a || !normalerKlick(e)) return;
+  e.preventDefault();
+  if ("zeit" in a.dataset) { $("leinwand").replaceChildren(spieler("nG2_inGbqAE", a.dataset.zeit)); $("leinwand").scrollIntoView({ block: "center" }); }
+  else { $("kino").querySelector(".leinwand").replaceChildren(spieler(a.dataset.film, 0)); $("kino").showModal(); }
+});
+$("zu").addEventListener("click", () => $("kino").close());
+$("kino").addEventListener("click", e => { if (e.target === $("kino")) $("kino").close(); });
+$("kino").addEventListener("close", () => $("kino").querySelector(".leinwand").replaceChildren());
+
+/* Ganz unten heben alle einmal die Waffen */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); $("ende").play().catch(() => {}); } }, { threshold: .45 }).observe($("ende"));
 </script>
 </body>
 </html>
