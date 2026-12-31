@@ -49,7 +49,7 @@ h1:focus-visible { outline: none; }
 form { max-width: 44rem; margin: 0 auto; padding: 2rem clamp(1.15rem, 5vw, 3rem) 2.25rem; background: rgba(24, 16, 13, .93); border-top: 3px solid var(--gold); scroll-margin-top: 0; }
 .namen { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; }
 fieldset, .feld { border: 0; padding: 0; margin-bottom: 1.9rem; min-width: 0; }
-legend, .feld label { display: block; padding: 0; margin-bottom: .6rem; font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+legend, .feld label { display: block; padding: 0; margin-bottom: .6rem; font-size: 1.3rem; font-weight: 700; line-height: 1.35; }
 .klein { display: block; font-size: 1.02rem; font-weight: 400; color: var(--rauch); }
 input[type=text], textarea { width: 100%; padding: .6rem .8rem .7rem; border: 1px solid var(--kante); border-radius: 4px; background: #0f0a08; color: var(--knochen); font: inherit; font-size: 1.15rem; }
 textarea { min-height: 6rem; resize: vertical; }
@@ -173,9 +173,9 @@ h3 { font-size: 1.45rem; font-weight: 700; line-height: 1.25; color: var(--kerze
 .zwei { display: grid; gap: 3rem 4rem; margin-top: 2.6rem; }
 .zwei p { margin-top: 1.2rem; font-size: 1.15rem; text-wrap: pretty; }
 .balken { width: 100%; border-collapse: collapse; }
-.balken caption { padding-bottom: .9rem; text-align: left; font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+.balken caption { padding-bottom: .9rem; text-align: left; font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
 .balken caption span { display: block; margin-top: .2rem; font-size: 1.05rem; font-weight: 400; color: var(--rauch); }
-.balken th { width: 46%; padding: .32rem 1rem .32rem 0; text-align: left; font-size: 1.1rem; font-weight: 500; line-height: 1.2; }
+.balken th { width: 46%; padding: .32rem 1rem .32rem 0; text-align: left; font-size: 1.1rem; font-weight: 500; line-height: 1.35; }
 .balken td { padding: 0; }
 .balken td div { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; font-variant-numeric: lining-nums tabular-nums; }
 .balken i { flex: none; width: calc(var(--w) * (100% - 2.8rem)); height: .85rem; border-radius: 0 4px 4px 0; background: #8f7042; }
@@ -239,16 +239,39 @@ form h2 { margin-bottom: 1.5rem; }
 .karte .auswahl { margin: 0 0 .7rem; }
 .blatt { position: relative; padding: .5rem; background: radial-gradient(90% 90% at 45% 40%, #e6d3aa, #cfb27c 70%, #9a7743); box-shadow: inset 0 0 38px rgba(70, 38, 12, .55), 0 14px 34px -12px #000; }
 .blatt svg { display: block; width: 100%; height: auto; }
-.blatt text { font: 700 4.3px Alegreya, Palatino, Georgia, serif; fill: #24140a; paint-order: stroke; stroke: #e3cfa3; stroke-width: .9px; stroke-linejoin: round; }
-.blatt circle { stroke: #24140a; stroke-width: .45; }
+.blatt text { font: 700 4.2px Alegreya, Palatino, Georgia, serif; fill: #24140a; paint-order: stroke; stroke: #e8d6ae; stroke-width: 1px; stroke-linejoin: round; }
 .blatt .grund { fill: rgba(88, 52, 20, .13); stroke: #5d3a1c; stroke-width: .7; }
+.blatt .innen { fill: none; stroke: #5d3a1c; stroke-width: .35; opacity: .5; }
+.punkt circle { fill: #8f2320; stroke: #24140a; stroke-width: .45; }
+.punkt path, .blatt .zahl { fill: #fff; stroke: none; }
+.boden { stroke-width: .5; }
+.boden.flaeche { fill: #5f8a1f; fill-opacity: .4; stroke: #47690f; }
+.boden.mitte { fill: #3a6684; fill-opacity: .4; stroke: #264a63; }
+.punkt.tank circle { fill: #24559c; }
+.punkt.heiler circle { fill: #23733c; }
+.punkt.add circle { fill: #a34c14; }
+.punkt.weg circle { fill: #5b5347; }
+.punkt.ziel circle, .punkt.d3 circle { fill: #6b459f; }
+.punkt.marke circle { fill: #8a5f12; }
+.punkt.g1 circle, .punkt.d1 circle { fill: #a8600f; }
+.punkt.g2 circle, .punkt.d2 circle { fill: #17698c; }
+.blatt path.weg { fill: none; stroke: #24140a; stroke-width: .8; }
+.gesagt { color: var(--knochen); font-size: 1.15rem; }
+.akte .rede { display: block; min-width: 10rem; margin-bottom: .8rem; background: #17324b; border-color: #5aa9e6; color: #e6f3ff; font-weight: 700; }
+.akte .rede.redet { box-shadow: 0 0 18px rgba(90, 170, 255, .55); }
+.blatt.gemalt { padding: 0; background: #07060a; box-shadow: 0 0 0 1px #4a3a22, 0 14px 34px -12px #000; }
+.gemalt text { fill: #fffaf0; stroke: #0b0806; stroke-width: 1.3px; }
+.gemalt .punkt circle { stroke: #fffaf0; }
+.gemalt .boden.flaeche { fill: #8fd03a; fill-opacity: .38; stroke: #b9f06a; }
+.gemalt .boden.mitte { fill: #4fa8e0; fill-opacity: .32; stroke: #9ad4ff; }
+.gemalt path.weg { stroke: #fffaf0; }
 .blatt.leer { display: grid; place-items: center; aspect-ratio: 6 / 5; padding: 2rem; color: #2f1b0d; font-size: 1.35rem; font-weight: 700; text-align: center; text-wrap: balance; }
+.karte .rede ~ figcaption { min-height: 8.2rem; }
 .karte figcaption { margin-top: .7rem; font-size: 1.08rem; color: var(--rauch); }
 .akte details { margin-top: 1.4rem; }
 .akte summary { padding: .4rem 0; font-size: 1.15rem; font-weight: 700; color: var(--kerze); cursor: pointer; }
 .akte details h4 { margin-top: .8rem; font-size: 1.12rem; }
 .akte .klein { margin-top: 1.2rem; }
-@media (min-width: 40rem) { .blatt text { font-size: 3.5px; } }
 @media (min-width: 62rem) {
   .tisch { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
   .bosswahl { display: none; }
@@ -429,6 +452,41 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
       <p>Die Simulation spielt 1.000 Saisons mit je zwölf Wochen durch. Alle Systeme bekommen dieselben Leute und dieselben Drops. Wie viel droppt und wie viel ein Teil bringt, ist geschätzt. Der Abstand zum Würfeln blieb auch, als wir die Schätzungen geändert haben.</p>
       <p>Dass erst die DDs dran sind, empfiehlt auch der <a href="https://wowutils.com/loot/should-healers-tanks-get-loot" target="_blank" rel="noopener">Ratgeber von WoWUtils</a>.</p>
     </details>
+    <h3>Und was schreiben die Gilden im Forum?</h3>
+    <p class="text">Dazu hat die KI 8.631 Posts aus den Gildenforen von Blizzard ausgewertet. 4.450 Gilden suchen dort Leute, aber nur 290 nennen dabei ihr Loot-System.</p>
+    <div class="zwei">
+      <div>
+        <table class="balken">
+          <caption>Retail<span>114 Gilden nennen ihr System, hell ist am nächsten an uns</span></caption>
+          <tbody>
+            <tr class="wir"><th scope="row">Loot Council</th><td><div><i style="--w:0.605"></i>69</div></td></tr>
+            <tr><th scope="row">Würfeln, MS vor OS</th><td><div><i style="--w:0.298"></i>34</div></td></tr>
+            <tr><th scope="row">Anderes</th><td><div><i style="--w:0.096"></i>11</div></td></tr>
+          </tbody>
+        </table>
+        <p>Bei den Gilden mit Mythic-Raid haben 42 von 57 einen Loot Council, bei den deutschen 26 von 33.</p>
+      </div>
+      <div>
+        <table class="balken">
+          <caption>Classic und WoW Forever<span>176 Gilden nennen ihr System</span></caption>
+          <tbody>
+            <tr><th scope="row">Soft Reserve</th><td><div><i style="--w:0.352"></i>62</div></td></tr>
+            <tr class="wir"><th scope="row">Loot Council</th><td><div><i style="--w:0.290"></i>51</div></td></tr>
+            <tr><th scope="row">Würfeln, MS vor OS</th><td><div><i style="--w:0.216"></i>38</div></td></tr>
+            <tr><th scope="row">Punkte wie DKP oder EPGP</th><td><div><i style="--w:0.068"></i>12</div></td></tr>
+            <tr><th scope="row">Gemischt</th><td><div><i style="--w:0.051"></i>9</div></td></tr>
+            <tr><th scope="row">Anderes</th><td><div><i style="--w:0.023"></i>4</div></td></tr>
+          </tbody>
+        </table>
+        <p>Soft Reserve heißt, du suchst dir dein Wunschteil vor dem Raid aus. In Classic machen das 62 von 176 Gilden, in Retail 1 von 114.</p>
+      </div>
+    </div>
+    <details class="quellen">
+      <summary>Woher die Forenzahlen kommen</summary>
+      <p>Stand 31. Dezember 2026, aus den Foren für <a href="https://us.forums.blizzard.com/en/wow/c/recruitment/guild-recruitment/44" target="_blank" rel="noopener">Amerika</a>, <a href="https://eu.forums.blizzard.com/en/wow/c/recruitment/guild-recruitment/55" target="_blank" rel="noopener">Europa</a> und <a href="https://eu.forums.blizzard.com/de/wow/c/recruitment/gilden-stammgruppen-horde/56" target="_blank" rel="noopener">Deutschland</a>. Jede Gilde zählt einmal, Retail und Classic getrennt.</p>
+      <p>Das sind Posts, mit denen Gilden Leute suchen, kein Querschnitt aller Gilden. Wer einen Loot Council hat, schreibt das vielleicht eher dazu als jemand, der einfach würfelt. Rechnet man nur den Zufall ein, liegt der Loot Council bei solchen Retail-Posts irgendwo zwischen 51 und 69 Prozent. Bei 15 dieser Gilden steht nur der Name des Addons RCLootCouncil da, und damit kann man auch würfeln lassen. Ohne sie wären es 55 Prozent.</p>
+      <p>Vorsortiert hat ein Programm. In einer Zufallsprobe von 100 Posts lag es beim Loot-System 91 Mal richtig. Danach hat die KI alle 290 Posts mit System einzeln nachgelesen und Fehler berichtigt.</p>
+    </details>
   </div>
 </section>
 
@@ -463,7 +521,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
   <fieldset data-pflicht data-name="entry.1731942187" data-wahl="Dämonenjäger|Druide|Hexenmeister|Jäger|Krieger|Magier|Mönch|Paladin|Priester|Rufer|Schamane|Schurke|Todesritter|Weiß ich noch nicht" data-farben="#c56ce0|#ff8a24|#9b9cf2|#aad372|#c69b6d|#3fc7eb|#00e698|#f48cba|#ffffff|#45b99b|#4d9bff|#fff468|#ef5468"><legend>Welche Klasse spielst du?</legend></fieldset>
   <fieldset data-pflicht data-mehr data-name="entry.152596746" data-wahl="Tank|Heiler|Nahkampf|Fernkampf"><legend>Welche Rollen kannst du spielen?<span class="klein">Mehrere gehen auch.</span></legend></fieldset>
   <fieldset data-pflicht data-name="entry.1192179484" data-wahl="Ja|Meistens|Nein"><legend>Mittwoch 19:30 bis 22:00 Uhr ist fester Raidtag. Passt das?</legend></fieldset>
-  <fieldset data-pflicht data-name="entry.27896242" data-wahl="Montag|Donnerstag|Beides geht"><legend>Welcher zweite Raidtag passt dir besser?</legend></fieldset>
+  <fieldset data-pflicht data-name="entry.27896242" data-wahl="Montag|Donnerstag|Beides geht|Keiner von beiden"><legend>Welcher zweite Raidtag passt dir besser?</legend></fieldset>
   <div class="feld"><label for="frei">Willst du noch was loswerden?<span class="klein">Muss nicht sein.</span></label><textarea id="frei" name="entry.1993377483" maxlength="1500"></textarea></div>
   <button class="knopf" id="senden" style="margin-top:0">Absenden</button>
   <p id="panne" role="alert">Das ging gerade nicht raus. Prüf dein Internet und drück nochmal auf Absenden, oder nimm das <a href="https://forms.gle/4MbLLZbe4X7Xrwu47">Google-Formular</a>.</p>
@@ -474,7 +532,7 @@ dialog .knopf { margin: 0 0 .8rem auto; display: block; font-size: 1.05rem; }
 <section id="bosse">
   <div class="mitte">
     <h2>So liegt der Boss</h2>
-    <p class="text">Wer wo steht und was dein Job ist, kurz erklärt. Such dir einen Boss aus.</p>
+    <p class="text">Wer wo steht und was dein Job ist, kurz erklärt.<span id="kispruch" hidden> Mach einen Boss auf, dann erklärt die KI dir die Taktik.</span></p>
     <div class="tisch">
       <div class="bossliste" id="bossliste"></div>
       <select class="bosswahl" id="bosswahl" aria-label="Welcher Boss?" hidden></select>
@@ -657,25 +715,30 @@ $("zu").addEventListener("click", () => $("kino").close());
 $("kino").addEventListener("click", e => { if (e.target === $("kino")) $("kino").close(); });
 $("kino").addEventListener("close", () => $("kino").querySelector(".leinwand").replaceChildren());
 
-/* Bosse: Texte und Stellungen kommen aus raid/wissen.json, genau wie beim Bot */
-const PUNKT = { boss: ["#a91f24", 5.2], tank: ["#2f6fb3", 3.6], heiler: ["#2f8a4b", 3.6], nah: ["#cf7a17", 3.6], fern: ["#7b4bb5", 3.6], g1: ["#cf7a17", 4], g2: ["#1f83a3", 4], add: ["#7c3417", 3.2], flaeche: ["#5f8a1f", 4.6], mitte: ["#3a6684", 6], weg: ["#7a6a55", 3], marke: ["#4a3826", 2.6] };
+/* Bosse: Texte, Stellungen, Zeichnung und Erklärung kommen aus raid/, genau wie bei Bot und Addon */
 const heil = t => String(t ?? "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), punkte = l => `<ul>${l.map(t => `<li>${heil(t)}</li>`).join("")}</ul>`;
 const JOBS = { tank: "Tank", heiler: "Heiler", dd: "DD" }, wahl = { boss: null, karte: 0, job: "dd" };
-function malKarte(s, titel) {
-  const raum = s.raum === "eckig" ? '<rect class="grund" x="3" y="3" width="114" height="94" rx="3"/>' : '<ellipse class="grund" cx="60" cy="50" rx="57" ry="47"/>';
-  return `<svg viewBox="0 0 120 100" role="img" aria-label="${heil(titel)}">${raum}${s.punkte.map(q => {
-    const [f, r] = PUNKT[q.art] || PUNKT.marke, x = 6 + q.x * 1.08, y = 6 + q.y * .88, zart = q.art === "flaeche" || q.art === "weg";
-    const [tx, ty, anker] = y < 88 ? [x < 22 ? Math.max(4, x - r) : x > 98 ? Math.min(116, x + r) : x, y + r + 3.7, x < 22 ? "start" : x > 98 ? "end" : "middle"] : x > 75 ? [x - r - 1.4, y + 1.1, "end"] : [x + r + 1.4, y + 1.1, "start"];
-    return [`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${zart ? ' fill-opacity=".45"' : ""}/>`, `<text x="${tx}" y="${ty}" text-anchor="${anker}">${heil(q.text)}</text>`];
-  }).reduce(([k, t], [a, b]) => [k + a, t + b], ["", ""]).join("")}</svg>`;
+let malKarte = () => "", taktik = {};
+/* Die KI erklärt: ein Stück nach dem anderen, jedes gehört zu einem Schritt auf der Karte */
+const rede = { id: 0, nr: 0, folge: [], text: "", ton: new Audio() };
+const merke = an => { try { localStorage.setItem("taktik", an ? "an" : "aus"); } catch {} };
+const vonAllein = () => { try { return localStorage.getItem("taktik") !== "aus"; } catch { return true; } };
+function schweig() { if (!rede.id) return; rede.id = 0; rede.ton.pause(); zeigeBoss(); }
+function sprich(nr) {
+  const s = rede.folge[nr]; if (!s) return schweig();
+  const [datei, schritt, text] = s; Object.assign(rede, { nr, text }); if (schritt) wahl.karte = schritt - 1;
+  ton.pause(); rede.ton.src = `raid/ton/${datei}.m4a`; rede.ton.play().catch(e => { if (e.name !== "AbortError") schweig(); }); zeigeBoss();
 }
+function erklaere(id) { rede.id = id; rede.folge = [...taktik[id], taktik.ende[Math.floor(Math.random() * taktik.ende.length)]]; sprich(0); }
+rede.ton.addEventListener("ended", () => { const id = rede.id; setTimeout(() => { if (rede.id && rede.id === id && rede.ton.ended) sprich(rede.nr + 1); }, 300); });
+rede.ton.addEventListener("error", schweig);
 function zeigeBoss() {
   const { r, b } = wahl.boss, st = b.stellung[wahl.karte], job = b[wahl.job] || [], druck = (art, w, an, t) => `<button data-${art}="${w}" aria-pressed="${an}">${heil(t)}</button>`;
   $("bosswahl").value = b.id;
   $("bossliste").querySelectorAll("button").forEach(k => k.setAttribute("aria-pressed", +k.dataset.boss === b.id));
   $("akte").classList.add("steht");
   $("akte").innerHTML = `<div class="kopf"><h3>${heil(b.en)}</h3><p class="text">${heil(b.satz)}</p></div>
-    <figure class="karte">${b.stellung.length > 1 ? `<div class="auswahl">${b.stellung.map((s, i) => druck("karte", i, i === wahl.karte, s.name)).join("")}</div>` : ""}${st ? `<div class="blatt">${malKarte(st, `Stellung bei ${b.en}, ${st.name}: ${st.punkte.map(p => p.text).join(", ")}`)}</div><figcaption>${heil(st.hinweis)}</figcaption>` : '<div class="blatt leer">Noch weiß. Die Karte zeichnen wir nach unseren ersten Pulls.</div>'}</figure>
+    <figure class="karte">${taktik[b.id] ? `<button data-rede="1" class="rede${rede.id === b.id ? " redet" : ""}">${rede.id === b.id ? "Stopp" : "Taktik anhören"}</button>` : ""}${b.stellung.length > 1 ? `<div class="auswahl">${b.stellung.map((s, i) => druck("karte", i, i === wahl.karte, s.name)).join("")}</div>` : ""}${st ? `<div class="blatt${st.arena ? " gemalt" : ""}">${malKarte(st, b, { titel: `Stellung bei ${b.en}, ${st.name}: ${st.punkte.map(p => p.text).join(", ")}`, schrift: 4.2, bild: st.arena ? `raid/arena/${st.arena}.webp` : "" })}</div><figcaption>${rede.id === b.id ? `<span class="gesagt">„${heil(rede.text)}“</span>` : heil(st.hinweis)}${b.raidplan && rede.id !== b.id ? ` <a href="${heil(b.raidplan)}" target="_blank" rel="noopener">Dieser Plan auf raidplan.io</a>` : ""}</figcaption>` : '<div class="blatt leer">Noch weiß. Die Karte zeichnen wir nach unseren ersten Pulls.</div>' + (rede.id === b.id ? `<figcaption><span class="gesagt">„${heil(rede.text)}“</span></figcaption>` : "")}</figure>
     <div class="job"><h4>Das gilt für alle</h4>${punkte(b.regeln)}
     ${job.length ? `<div class="auswahl" role="group" aria-label="Deine Rolle">${Object.entries(JOBS).map(([k, t]) => druck("job", k, k === wahl.job, t)).join("")}</div>${punkte(job)}` : ""}
     ${b.phasen?.length ? `<details><summary>Der Kampf Schritt für Schritt</summary>${b.phasen.map(p => `<h4>${heil(p.name)}</h4>${punkte(p.text)}`).join("")}</details>` : ""}
@@ -683,18 +746,23 @@ function zeigeBoss() {
 }
 async function holeBosse() {
   try {
-    const { raids } = await (await fetch("raid/wissen.json")).json(), alle = raids.flatMap(r => r.bosse.map(b => ({ r, b })));
+    const lies = async d => (await fetch(`raid/${d}.json`)).json(), [{ raids }, zeichner, gesprochen] = await Promise.all([lies("wissen"), import("./raid/karte.js"), lies("erklaerung").catch(() => ({}))]);
+    malKarte = zeichner.karteSvg; if (gesprochen.ende) { taktik = gesprochen; $("kispruch").hidden = false; }
+    const alle = raids.flatMap(r => r.bosse.map(b => ({ r, b })));
     const titel = r => heil(r.raid) + (r.start ? `, ab ${new Date(r.start + "T12:00").toLocaleDateString("de-DE", { day: "numeric", month: "long" })}` : "");
-    const nimm = id => { Object.assign(wahl, { boss: alle.find(x => x.b.id === +id), karte: 0 }); zeigeBoss(); };
+    const nimm = (id, klick) => { schweig(); Object.assign(wahl, { boss: alle.find(x => x.b.id === +id), karte: 0 }); zeigeBoss(); if (klick && taktik[id] && vonAllein()) erklaere(+id); };
     $("bossliste").innerHTML = raids.map(r => `<h3>${titel(r)}</h3>${r.bosse.map(b => `<button data-boss="${b.id}">${b.nr}. ${heil(b.en)}</button>`).join("")}`).join("");
     $("bosswahl").innerHTML = raids.map(r => `<optgroup label="${titel(r)}">${r.bosse.map(b => `<option value="${b.id}">${b.nr}. ${heil(b.en)}</option>`).join("")}</optgroup>`).join("");
     $("bosswahl").hidden = false;
-    $("bossliste").addEventListener("click", e => { const k = e.target.closest("button"); if (k) nimm(k.dataset.boss); });
-    $("bosswahl").addEventListener("change", e => nimm(e.target.value));
+    $("bossliste").addEventListener("click", e => { const k = e.target.closest("button"); if (k) nimm(k.dataset.boss, true); });
+    $("bosswahl").addEventListener("change", e => nimm(e.target.value, true));
     $("akte").addEventListener("click", e => {
       const k = e.target.closest("button"); if (!k) return;
+      if (k.dataset.rede) { const an = !rede.id; merke(an); if (an) erklaere(wahl.boss.b.id); else schweig(); $("akte").querySelector("[data-rede]").focus({ preventScroll: true }); return; }
       const art = "job" in k.dataset ? "job" : "karte", offen = $("akte").querySelector("details")?.open;
-      wahl[art] = art === "job" ? k.dataset.job : +k.dataset.karte; zeigeBoss();
+      wahl[art] = art === "job" ? k.dataset.job : +k.dataset.karte;
+      const stueck = art === "karte" && rede.id ? rede.folge.findIndex(s => s[1] === wahl.karte + 1) : -1;
+      if (stueck >= 0) sprich(stueck); else { if (art === "karte") schweig(); zeigeBoss(); }
       if (offen) $("akte").querySelector("details").open = true;
       $("akte").querySelector(`[data-${art}="${wahl[art]}"]`).focus({ preventScroll: true });
     });
@@ -710,7 +778,7 @@ const ton = new Audio(); let spruchNr = 0;
 const redet = an => $("stimme").classList.toggle("redet", an);
 ["ended", "pause", "error"].forEach(e => ton.addEventListener(e, () => redet(false)));
 ton.addEventListener("playing", () => redet(true));
-$("stimme").addEventListener("click", () => { const [datei, text] = SPRUECHE[spruchNr++ % SPRUECHE.length]; ton.src = `stimme/${datei}.m4a`; $("spruch").textContent = `„${text}“`; ton.play().catch(() => redet(false)); });
+$("stimme").addEventListener("click", () => { schweig(); const [datei, text] = SPRUECHE[spruchNr++ % SPRUECHE.length]; ton.src = `stimme/${datei}.m4a`; $("spruch").textContent = `„${text}“`; ton.play().catch(() => redet(false)); });
 
 /* Ganz unten heben alle einmal die Waffen */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); $("ende").play().catch(() => {}); } }, { threshold: .45 }).observe($("ende"));
